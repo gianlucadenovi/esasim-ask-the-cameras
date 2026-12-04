@@ -6,7 +6,7 @@
     "name": "1 · Find open cameras",
     "description": "Lists live public cameras, checks each one, and saves the camera list with thumbnails into the project's assets for the studio.",
     "published_version": 1,
-    "updated": "2026-12-04 19:18:48",
+    "updated": "2026-12-04 19:31:25",
     "graph": {
         "nodes": [
             {
@@ -69,15 +69,15 @@
             "items": {
                 "list": {
                     "x": 6,
-                    "y": 8,
-                    "w": 6,
-                    "h": 11
-                },
-                "thumbs": {
-                    "x": 6,
                     "y": 0,
                     "w": 6,
-                    "h": 8
+                    "h": 21
+                },
+                "thumbs": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 21
                 }
             }
         }

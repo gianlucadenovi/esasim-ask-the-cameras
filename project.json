@@ -12,12 +12,6 @@
     "readme": "README.md",
     "blueprints": [
         {
-            "name": "0 · Set up the NVIDIA worker",
-            "file": "blueprints/0-set-up-the-nvidia-worker.json",
-            "published_version": 2,
-            "nodes": 4
-        },
-        {
             "name": "1 · Find open cameras",
             "file": "blueprints/1-find-open-cameras.json",
             "published_version": 1,
@@ -26,41 +20,25 @@
         {
             "name": "2 · Ask the cameras (live)",
             "file": "blueprints/2-ask-the-cameras-live.json",
-            "published_version": 3,
+            "published_version": 4,
             "nodes": 3
-        },
-        {
-            "name": "Maintenance · README pictures",
-            "file": "blueprints/maintenance-readme-pictures.json",
-            "published_version": 2,
-            "nodes": 4
         }
     ],
     "blocks": [
         {
-            "id": "ws-camera-ai-worker-setup-nvidia",
-            "version": 4,
-            "name": "Camera AI worker setup (NVIDIA)"
-        },
-        {
             "id": "ws-open-camera-catalog",
-            "version": 3,
+            "version": 4,
             "name": "Open camera catalog"
         },
         {
             "id": "ws-ask-the-cameras-studio",
-            "version": 5,
+            "version": 11,
             "name": "Ask the Cameras studio"
         },
         {
             "id": "ws-camera-watcher-two-layer",
-            "version": 2,
+            "version": 7,
             "name": "Camera watcher (two-layer)"
-        },
-        {
-            "id": "ws-readme-pictures-ask-the-cameras",
-            "version": 5,
-            "name": "README pictures (Ask the Cameras)"
         }
     ]
 }

@@ -1,6 +1,6 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Camera watcher (two-layer) (ws-camera-watcher-two-layer) · version 2 · worker block, Python: def run(ctx)
-# Live session over a few open cameras: YOLO (TensorRT) on every frame, a vision-language model only on frames that changed, a stack of things to detect added in plain language while it runs, alerts, qu
+# Camera watcher (two-layer) (ws-camera-watcher-two-layer) · version 7 · worker block, Python: def run(ctx)
+# Live session over a few open cameras: YOLO (TensorRT) on every sampled frame, a vision-language model only on frames that changed, a stack of things to detect added in plain language while it runs, al
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-04
 #
@@ -17,6 +17,7 @@
 #   sample_fps  number    Frames analysed per second (per camera) = 1
 #   preview_fps number    Preview frames per second = 1
 #   preview_width number    Preview width (px) = 512
+#   stream_height number    Stream height asked of YouTube (px) = 480
 #   vlm         select    Vision-language model = "Qwen\/Qwen3-VL-4B-Instruct" of Qwen/Qwen3-VL-4B-Instruct | Qwen/Qwen3-VL-2B-Instruct…
 #   vlm_quant   select    VLM precision = "none" of none | 8-bit | 4-bit
 #   change_threshold number    Change needed to call the VLM = 2
@@ -85,6 +86,9 @@ def ytdl_opts():
     return opts
 
 
+MAX_H = [480]                                   # stream height asked of YouTube: less to decode on the worker's CPU
+
+
 def resolve(url):
     if "youtube.com" not in url and "youtu.be" not in url:
         return url
@@ -92,7 +96,7 @@ def resolve(url):
     with ytdlp.YoutubeDL(ytdl_opts()) as y:
         meta = y.extract_info(url, download=False)
     fmts = [f for f in (meta.get("formats") or []) if f.get("vcodec") not in (None, "none") and f.get("url")]
-    good = [f for f in fmts if (f.get("height") or 0) <= 720] or fmts
+    good = [f for f in fmts if (f.get("height") or 0) <= MAX_H[0]] or sorted(fmts, key=lambda f: f.get("height") or 9999)[:1]
     if not good:
         raise RuntimeError("no video format")
     good.sort(key=lambda f: (("m3u8" in (f.get("protocol") or "")), f.get("height") or 0))
@@ -107,6 +111,7 @@ class Reader(threading.Thread):
         super().__init__(daemon=True)
         self.cam, self.cv2, self.np = cam, cv2, np
         self.frame, self.t, self.status, self.n = None, 0.0, "connecting", 0
+        self.fps_in, self.height, self._t0, self._n0 = 0.0, 0, time.time(), 0
         self.stop_flag = False
         self.lock = threading.Lock()
 
@@ -153,6 +158,10 @@ class Reader(threading.Thread):
                     with self.lock:
                         self.frame, self.t, self.status = fr, time.time(), "live"
                         self.n += 1
+                    now = time.time()
+                    if now - self._t0 >= 2.0:                      # frames the worker really decodes per second
+                        self.fps_in = round((self.n - self._n0) / (now - self._t0), 1)
+                        self._t0, self._n0, self.height = now, self.n, int(fr.shape[0])
                 cap.release()
                 self.status = "reconnecting"
             except Exception as e:
@@ -222,6 +231,19 @@ def jpeg_b64(cv2, img, width, q=65):
         img = cv2.resize(img, (width, int(img.shape[0] * s)), interpolation=cv2.INTER_AREA)
     ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, q])
     return base64.b64encode(buf.tobytes()).decode("ascii")
+
+
+def jpeg_fit(cv2, img, width, max_chars):
+    """JPEG as base64, shrunk in quality then size until it fits a live message."""
+    w = width
+    while True:
+        for q in (80, 70, 60, 50, 40):
+            b = jpeg_b64(cv2, img, w, q)
+            if len(b) <= max_chars:
+                return b
+        w = int(w * 0.8)
+        if w < 160:
+            return b
 
 
 def signature(boxes, w, h):
@@ -324,6 +346,50 @@ def run(ctx):
     imgsz = int(d.get("imgsz") or 640)
     names = det.names if isinstance(det.names, dict) else dict(enumerate(det.names))
     ctx.log("Detector: %s on %s" % (wts, "GPU" if gpu else "CPU"))
+    DETR = {"m": det, "kind": "TensorRT" if str(wts).endswith(".engine") else "PyTorch"}
+
+    def build_engine():
+        """First start on a GPU: TensorRT for its generation, a FP16 engine for this exact GPU, then the switch."""
+        import shutil
+        import subprocess
+        try:
+            cc = torch.cuda.get_device_capability(0)
+            try:
+                importlib.import_module("tensorrt")
+            except Exception:
+                spec = "tensorrt-cu12>=10.0,<10.5" if cc[0] + cc[1] / 10.0 < 7.5 else "tensorrt-cu12"
+                ctx.log("Installing %s for the TensorRT detector (once per worker)" % spec)
+                subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check", spec, "onnx>=1.15", "onnxslim"],
+                               capture_output=True, timeout=3600)
+                importlib.invalidate_caches()
+                importlib.import_module("tensorrt")
+            local = os.environ.get("LOCALAPPDATA")
+            root = os.path.join(local, "EsaSim", "ask-cameras") if local else os.path.join(os.path.expanduser("~"), ".cache", "esasim", "ask-cameras")
+            os.makedirs(os.path.join(root, "detector"), exist_ok=True)
+            tag = re.sub(r"[^A-Za-z0-9]+", "-", torch.cuda.get_device_name(0)).strip("-")
+            engine = os.path.join(root, "detector", "yolo11s_%d_fp16_%s.engine" % (imgsz, tag))
+            if not os.path.exists(engine):
+                ctx.log("Building the TensorRT FP16 engine for %s (a few minutes, once)" % torch.cuda.get_device_name(0))
+                cwd = os.getcwd()
+                os.chdir(os.path.join(root, "detector"))
+                try:
+                    src = ul.YOLO("yolo11s.pt")
+                    out = src.export(format="engine", half=True, imgsz=imgsz, device=0, batch=1, workspace=4, simplify=True, verbose=False)
+                finally:
+                    os.chdir(cwd)
+                shutil.move(str(out), engine)
+            DETR["m"] = ul.YOLO(engine, task="detect")
+            DETR["kind"] = "TensorRT"
+            M["det_s"], M["frames"] = 0.0, 0                     # the detector timing restarts with the engine
+            s = load_setup()
+            s.setdefault("detector", {}).update({"engine": engine, "imgsz": imgsz, "best": "tensorrt_fp16"})
+            s["gpu"] = torch.cuda.get_device_name(0)
+            s["compute_capability"] = cc[0] + cc[1] / 10.0
+            with open(os.path.join(root, "setup.json"), "w") as fh:
+                json.dump(s, fh, indent=1)
+            ctx.log("Detector now on the TensorRT FP16 engine: %s" % engine)
+        except Exception as e:
+            ctx.log("No TensorRT engine (%s): the detector stays on PyTorch." % str(e)[-300:])
 
     cams = []
     try:
@@ -405,6 +471,7 @@ def run(ctx):
 
     fps = float(p.get("sample_fps") or 1.0)
     prev_every = 1.0 / float(p.get("preview_fps") or 1.0)
+    MAX_H[0] = int(p.get("stream_height") or 480)
     prev_w = int(p.get("preview_width") or 512)
     thr = float(p.get("change_threshold") if p.get("change_threshold") is not None else 2.0)
     max_gap = float(p.get("vlm_max_gap_s") or 120)
@@ -417,10 +484,22 @@ def run(ctx):
     M = {"frames": 0, "det_s": 0.0, "vlm_calls": 0, "vlm_s": 0.0, "skipped_unchanged": 0, "lat": [], "asks": 0}
     t_start = time.time()
     next_state = 0.0
+    if gpu and DETR["kind"] != "TensorRT":
+        threading.Thread(target=build_engine, daemon=True).start()
     ev_f = open(ctx.output("events", "events.jsonl"), "a", encoding="utf-8")
     mo_f = open(ctx.output("moments", "descriptions.jsonl"), "a", encoding="utf-8")
 
-    def emit_event(item, cid, why, img_small, t_frame):
+    tel_skipped = [0]
+
+    def tel(channel, data):
+        try:
+            ctx.telemetry(channel, data)
+        except ValueError as e:
+            tel_skipped[0] += 1
+            if tel_skipped[0] in (1, 10, 100):
+                ctx.log("Live message on '%s' skipped (%s); %d so far" % (channel, e, tel_skipped[0]))
+
+    def emit_event(item, cid, why, img_small, t_frame, extra=None):
         key = (item["id"], cid)
         now = time.time()
         if now - last_alert.get(key, 0) < cooldown:
@@ -429,15 +508,30 @@ def run(ctx):
         item["hits"] += 1
         item["last_hit"], item["last_cam"] = now, cid
         cam = readers[cid].cam if cid in readers else {"name": cid}
+        rd = readers.get(cid)
+
+        def stamp(t):
+            return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + (".%03d " % int((t % 1) * 1000)) + time.strftime("%z", time.localtime(t))
         ev = {"id": "e%d" % (len(events) + 1), "item": item["id"], "text": item["text"], "layer": item["layer"], "cam": cid,
-              "cam_name": cam.get("name"), "t": now, "time": time.strftime("%H:%M:%S", time.localtime(now)), "why": why,
-              "latency_s": round(now - t_frame, 2)}
+              "cam_name": cam.get("name"), "cam_place": cam.get("place"), "cam_url": cam.get("url"),
+              "t": now, "time": time.strftime("%H:%M:%S", time.localtime(now)), "why": why,
+              "latency_s": round(now - t_frame, 2), "t_frame": t_frame, "frame_captured": stamp(t_frame), "alert_raised": stamp(now),
+              "rule": {k: item.get(k) for k in ("op", "n", "cls") if item.get(k) is not None} or None,
+              "detector": DETR["kind"], "device": "GPU" if gpu else "CPU",
+              "stream_fps_in": rd.fps_in if rd else None, "stream_height": rd.height if rd else None}
+        if extra:
+            ev.update(extra)
         M["lat"].append(now - t_frame)
         events.append(ev)
         ev_f.write(json.dumps(ev) + "\n")
         ev_f.flush()
-        cv2.imwrite(ctx.output("events", "%s.jpg" % ev["id"]), img_small, [cv2.IMWRITE_JPEG_QUALITY, 75])
-        ctx.telemetry("event", dict(ev, thumb=jpeg_b64(cv2, img_small, 320, 60)))
+        cv2.imwrite(ctx.output("events", "%s.jpg" % ev["id"]), img_small, [cv2.IMWRITE_JPEG_QUALITY, 85])
+        ctx.write_json("events", "%s.json" % ev["id"], ev)
+        small_ev = dict(ev, thumb=jpeg_fit(cv2, img_small, 320, 9000))
+        if len(json.dumps(small_ev)) > 55000:
+            small_ev["boxes"] = sorted(ev.get("boxes") or [], key=lambda d: -d["conf"])[:40]
+        tel("event", small_ev)
+        tel("event_image", {"id": ev["id"], "jpg": jpeg_fit(cv2, img_small, 960, 56000)})
         ctx.log("ALERT %s . %s . %s" % (ev["time"], cam.get("name"), item["text"]))
 
     def answer_question(q):
@@ -481,6 +575,11 @@ def run(ctx):
                     ctx.log("Cameras now: %s" % ", ".join(r.cam["name"] for r in readers.values()))
                 elif op == "ask":
                     answer_question(dd.get("text") or "")
+                elif op == "rate":
+                    pf = min(10.0, max(0.2, float(dd.get("preview_fps") or 1.0)))
+                    prev_every = 1.0 / pf
+                    fps = min(5.0, max(float(dd.get("sample_fps") or 0) or pf, 0.2))
+                    ctx.log("Rates now: preview %.1f fps, analysis %.1f fps per camera" % (pf, fps))
                 elif op == "stop":
                     raise StopIteration
             for cid, r in list(readers.items()):
@@ -488,10 +587,13 @@ def run(ctx):
                 if fr is None:
                     continue
                 t0 = time.time()
-                res = det.predict(fr, imgsz=imgsz, device=dev, verbose=False, conf=0.3)[0]
+                res = DETR["m"].predict(fr, imgsz=imgsz, device=dev, verbose=False, conf=0.3)[0]
                 M["det_s"] += time.time() - t0
                 M["frames"] += 1
                 boxes = [tuple(float(v) for v in b.xyxy[0].tolist()) + (int(b.cls[0]),) for b in res.boxes]
+                dets = [{"cls": names.get(int(b.cls[0]), str(int(b.cls[0]))), "conf": round(float(b.conf[0]), 3),
+                         "box": [int(round(float(v))) for v in b.xyxy[0].tolist()]} for b in res.boxes]
+                fsize = [int(fr.shape[1]), int(fr.shape[0])]
                 sig = signature(boxes, fr.shape[1], fr.shape[0])
                 counts = sig[0]
                 history.append((time.time(), cid, counts))
@@ -507,7 +609,9 @@ def run(ctx):
                                 k = 640.0 / vis.shape[1]
                                 small = draw(cv2, cv2.resize(vis, (640, int(vis.shape[0] * k))),
                                              [(b[0] * k, b[1] * k, b[2] * k, b[3] * k, b[4]) for b in boxes], names)
-                            emit_event(it, cid, "detector: %d counted" % v, small, t_fr)
+                            emit_event(it, cid, "detector: %d counted" % v, small, t_fr, {
+                                "boxes": dets, "counts": {names.get(k2, str(k2)): n2 for k2, n2 in sig[0].items()}, "frame_size": fsize,
+                                "change": round(min(change_score(sig, last_sig.get(cid)), 99), 1), "counted": v})
                 vitems = [i for i in stack if i["layer"] == "vlm"]
                 sc = change_score(sig, last_sig.get(cid))
                 due = sc >= thr or (time.time() - last_vlm_t.get(cid, 0) > max_gap)
@@ -515,7 +619,8 @@ def run(ctx):
                     s = 768.0 / max(vis.shape[:2])
                     im = vis if s >= 1 else cv2.resize(vis, (int(vis.shape[1] * s), int(vis.shape[0] * s)), interpolation=cv2.INTER_AREA)
                     job = {"kind": "frame", "cam": cid, "t_frame": t_fr, "items": [dict(id=i["id"], text=i["text"]) for i in vitems],
-                           "image": PIL.fromarray(im[:, :, ::-1].copy()), "vis": im, "counts": {names.get(k, k): v for k, v in counts.items()}}
+                           "image": PIL.fromarray(im[:, :, ::-1].copy()), "vis": im, "counts": {names.get(k, k): v for k, v in counts.items()},
+                           "dets": dets, "boxes_raw": boxes, "frame_size": fsize, "change": round(min(sc, 99), 1)}
                     pending[cid] = job
                     jobs.put(job)
                     last_sig[cid] = sig
@@ -525,7 +630,7 @@ def run(ctx):
                 if time.time() - last_prev.get(cid, 0) >= prev_every:
                     last_prev[cid] = time.time()
                     pv = draw(cv2, vis, boxes, names)
-                    ctx.telemetry("frame", {"cam": cid, "name": r.cam.get("name"), "t": t_fr, "jpg": jpeg_b64(cv2, pv, prev_w),
+                    tel("frame", {"cam": cid, "name": r.cam.get("name"), "t": t_fr, "jpg": jpeg_fit(cv2, pv, prev_w, 56000),
                                             "counts": {names.get(k, str(k)): v for k, v in counts.items()}, "change": round(min(sc, 99), 1)})
             while not results.empty():
                 rr = results.get()
@@ -548,7 +653,11 @@ def run(ctx):
                     matches = out.get("matches") or {}
                     for it in stack:
                         if it["layer"] == "vlm" and matches.get(it["id"]) is True:
-                            emit_event(it, cid, "VLM: " + mo["description"], job["vis"], job["t_frame"])
+                            kk = job["vis"].shape[1] / float(job["frame_size"][0])
+                            drawn = draw(cv2, job["vis"].copy(), [(b[0] * kk, b[1] * kk, b[2] * kk, b[3] * kk, b[4]) for b in job["boxes_raw"]], names)
+                            emit_event(it, cid, "VLM: " + mo["description"], drawn, job["t_frame"], {
+                                "description": mo["description"], "boxes": job["dets"], "counts": job["counts"], "frame_size": job["frame_size"],
+                                "change": job["change"], "vlm_s": mo["vlm_s"], "moment": mo["id"], "vlm_model": vlm_label})
                 elif rr["kind"] == "ask":
                     text = rr["text"]
                     mm = re.search(r"MOMENTS:\s*(.*)$", text, re.S)
@@ -577,10 +686,11 @@ def run(ctx):
                            "vlm_every_frame_cost_per_stream_hour": round(cost_h * naive_s_h / 3600, 3) if naive_s_h else None,
                            "savings_x": round(naive_s_h / gpu_s_h, 1) if naive_s_h and gpu_s_h else None,
                            "skipped_unchanged": M["skipped_unchanged"], "gpu_mem_gb": mem, "minutes": round(el / 60, 1),
-                           "vlm_status": vlm["status"], "vlm_queue": jobs.qsize(), "device": "GPU" if gpu else "CPU",
+                           "vlm_status": vlm["status"], "vlm_queue": jobs.qsize(), "device": ("GPU " + DETR["kind"]) if gpu else "CPU",
                            "alerts": len(events), "moments": len(moments)}
                 ctx.telemetry("state", {"watch": [{k: i.get(k) for k in ("id", "text", "layer", "hits", "last_hit", "last_cam")} for i in stack],
-                                        "cameras": [{"id": cid, "name": r.cam.get("name"), "status": r.status} for cid, r in readers.items()],
+                                        "cameras": [{"id": cid, "name": r.cam.get("name"), "status": r.status, "fps_in": r.fps_in, "height": r.height} for cid, r in readers.items()],
+                                        "rates": {"preview_fps": round(1.0 / prev_every, 1), "sample_fps": fps},
                                         "metrics": metrics, "t": time.time()})
                 ctx.progress(min(99, 100 * el / (minutes * 60)), "%d cameras . %d alerts . VLM %s" % (len(readers), len(events), vlm["status"]))
             time.sleep(max(0.01, 1.0 / fps - (time.time() - loop_t)))

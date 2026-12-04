@@ -6,8 +6,8 @@
     "icon": "camera",
     "side": "backend",
     "customizable": true,
-    "summary": "Lists open public cameras (YouTube live channels, HLS/RTSP streams, still-image cams), opens each once, counts people and vehicles, and saves cameras.json with head-blurred thumbnails for the studio.",
-    "help": "Keep its Catalog output in the project's assets (folder \"cameras\"): Ask the Cameras reads cameras/cameras.json. Busiest cameras come first and the first few are preselected. Frames are only analysed in memory; check each camera owner's terms.",
+    "summary": "Finds open public cameras (YouTube live search, live channels, city open-data camera lists, single streams), checks them in parallel, counts people and vehicles, and saves cameras.json with head-blurr",
+    "help": "Keep its Catalog output in the project's assets (folder \"cameras\"): Ask the Cameras reads cameras/cameras.json. Sources: \"search: <words>\" (YouTube live search), a channel's /streams tab, an open-data camera list (JSON with image URLs, such as NYC DOT's), or a single camera URL. Busiest cameras come first; the busiest video camera of each source is preselected. Frames are only analysed in memory; check each owner's terms.",
     "inputs": [],
     "outputs": [
         {
@@ -32,31 +32,46 @@
     "params": [
         {
             "key": "sources",
-            "label": "Sources (Name | URL | Place, one per line)",
+            "label": "Sources (Name | Source | Place, one per line)",
             "type": "textarea",
-            "default": "Jackson Town Square | https://www.youtube.com/watch?v=1EiC9bvVGnk | Jackson, Wyoming\nSee Jackson Hole | https://www.youtube.com/@SeeJH/streams | Jackson Hole, Wyoming\nEarthCam | https://www.youtube.com/@EarthCam/streams | EarthCam network\nShibuya | https://www.youtube.com/@ShibuyaCrossing/streams | Tokyo, Japan\nLive Japan | https://www.youtube.com/channel/UCb2v7ZYxgqGq0ViMooELQvw/streams | Japan",
-            "help": "A channel's /streams tab lists every stream live now; a single URL is one camera"
+            "default": "Jackson Town Square | https://www.youtube.com/watch?v=1EiC9bvVGnk | Jackson, Wyoming\nSee Jackson Hole | https://www.youtube.com/@SeeJH/streams | Jackson Hole, Wyoming\nEarthCam | https://www.youtube.com/@EarthCam/streams | EarthCam network\nShibuya | search: shibuya scramble crossing live camera | Tokyo, Japan\nTokyo streets | search: tokyo street live camera | Tokyo, Japan\nTimes Square | search: times square live cam | New York\nLas Vegas | search: las vegas strip live cam | Las Vegas\nStreet cams | search: live street cam intersection traffic |\nTown squares | search: town square live webcam |\nNYC DOT | https://webcams.nyctmc.org/api/cameras | New York City",
+            "help": "search: <words> = YouTube live search; a channel's /streams tab; an open-data camera list (JSON); or one camera URL"
         },
         {
             "key": "keywords",
             "label": "Keep channel streams whose title has",
             "type": "text",
             "default": "square, street, crossing, traffic, town, avenue, plaza, times, harbor, port, beach, boardwalk, downtown, intersection, shibuya, main",
-            "help": "Comma-separated; empty keeps all"
+            "help": "For channel tabs only; comma-separated; empty keeps all"
+        },
+        {
+            "key": "open_data_keywords",
+            "label": "Keep open-data cameras whose name has",
+            "type": "text",
+            "default": "broadway, 5 ave, 6 ave, 7 ave, 8 ave, 42 st, 34 st, 14 st, canal st, bowery, houston st, delancey, union sq, times sq, flatbush, queens blvd",
+            "help": "Busy streets of the city lists; empty keeps all"
         },
         {
             "key": "max_per_channel",
-            "label": "Most cameras per channel",
+            "label": "Most cameras per source",
             "type": "number",
             "default": 6,
             "min": 1,
             "max": 30
         },
         {
+            "key": "parallel",
+            "label": "Cameras checked at once",
+            "type": "number",
+            "default": 8,
+            "min": 1,
+            "max": 24
+        },
+        {
             "key": "preselect",
             "label": "Preselected cameras",
             "type": "number",
-            "default": 3,
+            "default": 4,
             "min": 0,
             "max": 8
         }
@@ -71,6 +86,6 @@
         "deno"
     ],
     "esasim": {
-        "version": 3
+        "version": 4
     }
 }

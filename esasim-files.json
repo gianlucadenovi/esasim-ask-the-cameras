@@ -8,85 +8,267 @@
     "assets": [
         {
             "path": "cameras/cameras.json",
-            "size": 8618,
-            "sha256": "6630bc299f3d0605a50448eb92635fac8930622ddb9c0b212a9f0a058dd8ec4d",
+            "size": 28656,
+            "sha256": "d549abe48a261b364f76033a7d4049f21d6cbadad0ade413f34f6d6bb9794511",
             "zip": "assets/cameras/cameras.json",
             "in": "repo"
         },
         {
+            "path": "cameras/thumbs/24-7-nyc-live-cam-times-square-skyline-streets-m-22.jpg",
+            "size": 28403,
+            "sha256": "7be65e0ad4c2af72438ab4033a18fa08fb3613b3c6902dc33a4c9cb499832446",
+            "zip": "assets/cameras/thumbs/24-7-nyc-live-cam-times-square-skyline-streets-m-22.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/4-corners-camera-downtown-25.jpg",
+            "size": 29402,
+            "sha256": "8c294f94a8b6538b41c788249e7a4226db52ce37f476f9598598af7318244162",
+            "zip": "assets/cameras/thumbs/4-corners-camera-downtown-25.jpg",
+            "in": "repo"
+        },
+        {
             "path": "cameras/thumbs/earthcam-live-herald-square-new-york-city-7.jpg",
-            "size": 33590,
-            "sha256": "d110fb00c6579f77094cb02b479b6f9e6014e86701db11e2bad86254d4571db1",
+            "size": 33570,
+            "sha256": "6fd29f24464a3e5ffaa1d6f88606e209bec049df9eefbd105c231ecab5a7ba3c",
             "zip": "assets/cameras/thumbs/earthcam-live-herald-square-new-york-city-7.jpg",
             "in": "repo"
         },
         {
             "path": "cameras/thumbs/earthcam-live-lincoln-harbor-new-york-city-8.jpg",
-            "size": 10209,
-            "sha256": "476f5351bb223edeaad574a6d31abe1e1e987695dee1907353a4676e77784671",
+            "size": 10978,
+            "sha256": "fa9c5cf21503f227679e85c6ce4aa25935e8bcf98262db55b51ca0824d656dd5",
             "zip": "assets/cameras/thumbs/earthcam-live-lincoln-harbor-new-york-city-8.jpg",
             "in": "repo"
         },
         {
             "path": "cameras/thumbs/earthcam-live-new-orleans-street-view-11.jpg",
-            "size": 20214,
-            "sha256": "2ef8310eb44caed2d3cc8c1cb01cc793ac64b1afb32342f401a488dcf86ff40a",
+            "size": 21129,
+            "sha256": "fcdf3d4dc868e84199b678261426183c7e3276a90b0b8c40585f13f6208dd9f8",
             "zip": "assets/cameras/thumbs/earthcam-live-new-orleans-street-view-11.jpg",
             "in": "repo"
         },
         {
             "path": "cameras/thumbs/earthcam-live-port-of-los-angeles-san-pedro-los--6.jpg",
-            "size": 14326,
-            "sha256": "7d399ab52d6ae7b5f1f3818eea0c8429b6c60319a8b37c2b89addfdd82e48cb6",
+            "size": 13972,
+            "sha256": "16f1069fb282d366fee3d6b8ccab96c3793e1a8aa112eb208cda5825e72d0abc",
             "zip": "assets/cameras/thumbs/earthcam-live-port-of-los-angeles-san-pedro-los--6.jpg",
             "in": "repo"
         },
         {
+            "path": "cameras/thumbs/earthcam-live-times-square-crossroads-new-york-c-20.jpg",
+            "size": 25352,
+            "sha256": "8354c74d2e068ac9486528a2182f2fcffaf266e900ec8d512678072b0145753d",
+            "zip": "assets/cameras/thumbs/earthcam-live-times-square-crossroads-new-york-c-20.jpg",
+            "in": "repo"
+        },
+        {
             "path": "cameras/thumbs/earthcam-live-times-square-north-4k-10.jpg",
-            "size": 36362,
-            "sha256": "da5c94ae1f22d8ba2b17bee322503cef151eb276f0a993c575ea55f1047f1cd4",
+            "size": 34063,
+            "sha256": "83ab9692494be79bdf0a1dd161c1ca9bed1aa44bb2234bfa48632e6b117b875e",
             "zip": "assets/cameras/thumbs/earthcam-live-times-square-north-4k-10.jpg",
             "in": "repo"
         },
         {
             "path": "cameras/thumbs/earthcam-live-world-s-largest-buffalo-monument-j-9.jpg",
-            "size": 13704,
-            "sha256": "1601220ca11827b44539dc6409c230121c37ad14e5ff15b5342285efbec0f935",
+            "size": 13943,
+            "sha256": "823c7507846dd13437bef1a83ef3ada9b9e86c070ef1785a5bffdb2adeda5a8b",
             "zip": "assets/cameras/thumbs/earthcam-live-world-s-largest-buffalo-monument-j-9.jpg",
             "in": "repo"
         },
         {
+            "path": "cameras/thumbs/fresno-california-traffic-camera-police-scanner--26.jpg",
+            "size": 27395,
+            "sha256": "37c7f55d3ffd490d69a19b83791eca4cf50f8553f3cb1c3b0483bb9bdd2da8a3",
+            "zip": "assets/cameras/thumbs/fresno-california-traffic-camera-police-scanner--26.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/halifax-armdale-roundabout-live-28.jpg",
+            "size": 32679,
+            "sha256": "2808d29f773a1efe775964e5f2eac086191fcec5ed82d74011660dc175e66a01",
+            "zip": "assets/cameras/thumbs/halifax-armdale-roundabout-live-28.jpg",
+            "in": "repo"
+        },
+        {
             "path": "cameras/thumbs/jackson-town-square-1.jpg",
-            "size": 25213,
-            "sha256": "6019d8f8aa569651c5448611aa39c0103af4e5097120fe8935c52cad2a346161",
+            "size": 26453,
+            "sha256": "ec9299137aa14ad48fd8486303d8843cccd5bd7e23cd7a2eaccafc8259e89dc8",
             "zip": "assets/cameras/thumbs/jackson-town-square-1.jpg",
             "in": "repo"
         },
         {
             "path": "cameras/thumbs/jackson-town-square-live-ptz-webcam-seejh-ai-4.jpg",
-            "size": 41191,
-            "sha256": "c3d777ae3dac33b88f0532de454a40cc92454c966434e3f3e6870896934029bf",
+            "size": 38875,
+            "sha256": "951ed6434950a8001d7b6eb4c6e0fdd113e87c11e3d3275524946feaf19cb597",
             "zip": "assets/cameras/thumbs/jackson-town-square-live-ptz-webcam-seejh-ai-4.jpg",
             "in": "repo"
         },
         {
             "path": "cameras/thumbs/jackson-wy-town-square-north-cache-seejh-ai-3.jpg",
-            "size": 26233,
-            "sha256": "85e56725f0955ab572eae859c4cab73db74d8e7cd057b2d039f7c1f0af55b9f0",
+            "size": 27687,
+            "sha256": "45e9c7c5124941126b99af9008fc1ecf5f62daa14bca97cd1b428b6300c9e249",
             "zip": "assets/cameras/thumbs/jackson-wy-town-square-north-cache-seejh-ai-3.jpg",
             "in": "repo"
         },
         {
+            "path": "cameras/thumbs/junction-cam-traffic-jams-and-queues-at-town-qua-30.jpg",
+            "size": 22134,
+            "sha256": "fefede15e9934095331832c0ce009438d2a326a89ae479b877e79cb8e3961847",
+            "zip": "assets/cameras/thumbs/junction-cam-traffic-jams-and-queues-at-town-qua-30.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/live-2024-tokyo-shinjuku-live-ch-19.jpg",
+            "size": 25920,
+            "sha256": "24ca857ae2a6dd828fab6a5dd42568c6f165233f9c371a6d3e5afe6304de9092",
+            "zip": "assets/cameras/thumbs/live-2024-tokyo-shinjuku-live-ch-19.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/live-24-tokyo-shinjuku-kabukicho-live-15.jpg",
+            "size": 28096,
+            "sha256": "dc6aed73d785a5d30bfd72259e5114be13f315570c67b3a80f58506eaa9b8d04",
+            "zip": "assets/cameras/thumbs/live-24-tokyo-shinjuku-kabukicho-live-15.jpg",
+            "in": "repo"
+        },
+        {
             "path": "cameras/thumbs/live-from-jackson-s-famous-town-square-don-t-mis-2.jpg",
-            "size": 29849,
-            "sha256": "ff68669c24277078c439495f195a35ee9d3c89efc272c1d77c36b15ed2d0b799",
+            "size": 30308,
+            "sha256": "3353cb19c07d76e84d82b0b5126c91729947a6db743d686283bcb8ce7820c739",
             "zip": "assets/cameras/thumbs/live-from-jackson-s-famous-town-square-don-t-mis-2.jpg",
             "in": "repo"
         },
         {
+            "path": "cameras/thumbs/live-kabukicho-live-channel-ii-16.jpg",
+            "size": 33076,
+            "sha256": "eb38e32178cc27ce24072cfcba61131f928c60bfd108a97eb59b02f722321d48",
+            "zip": "assets/cameras/thumbs/live-kabukicho-live-channel-ii-16.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/live-tokyo-shinjuku-jr-live-cam-omoideyokocho-20-17.jpg",
+            "size": 21337,
+            "sha256": "f7396692c51b6799e5ed7e96fd00b8173059491bba744645484441a8d101bf2b",
+            "zip": "assets/cameras/thumbs/live-tokyo-shinjuku-jr-live-cam-omoideyokocho-20-17.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/live-traffic-741-73-29.jpg",
+            "size": 26938,
+            "sha256": "8a61467e0ce89d1b7eb08bb6748ed9507d18766efb9cce3be279a76e4e8d9b52",
+            "zip": "assets/cameras/thumbs/live-traffic-741-73-29.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/market-square-west-live-cam-31.jpg",
+            "size": 34030,
+            "sha256": "5e30f966637f91ac06a1ead0c8242a03e7300daebf354ba1db70eee6dc492678",
+            "zip": "assets/cameras/thumbs/market-square-west-live-cam-31.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/nyc-dot-5-ave-59-st-33.jpg",
+            "size": 28416,
+            "sha256": "e3287d7d3fcc6a1aebf5d99afb8c7629b86e7f413d0c15d08ed4174ecf4cbb27",
+            "zip": "assets/cameras/thumbs/nyc-dot-5-ave-59-st-33.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/nyc-dot-7-ave-23st-34.jpg",
+            "size": 26233,
+            "sha256": "f4ffc015c91dd2f2cc26c9e6d7c9020418444922a67cb9c616a89d90d051284a",
+            "zip": "assets/cameras/thumbs/nyc-dot-7-ave-23st-34.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/nyc-dot-dyer-ave-w-34-st-32.jpg",
+            "size": 29378,
+            "sha256": "9ee3a40762fb83a6c1cb34df8cbedac11f07cc5319c4088d4611be30adc09496",
+            "zip": "assets/cameras/thumbs/nyc-dot-dyer-ave-w-34-st-32.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/nyc-dot-flatbush-ave-utica-ave-36.jpg",
+            "size": 26026,
+            "sha256": "1b0fed6cedd8172cec512d2a86ea842b5c0e74c5d5d5011f028511db86593f37",
+            "zip": "assets/cameras/thumbs/nyc-dot-flatbush-ave-utica-ave-36.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/nyc-dot-grand-st-broadway-35.jpg",
+            "size": 26216,
+            "sha256": "ad233cb7779723cef1d68dc10d1d6c6536eb9a001d9eb7567b1a7b58d706507b",
+            "zip": "assets/cameras/thumbs/nyc-dot-grand-st-broadway-35.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/nyc-dot-queens-blvd-yellowstone-blvd-37.jpg",
+            "size": 26439,
+            "sha256": "b096c888df6ea39caa1babd8438922bfe4fe23eea423d7d633bc0eb45580d3df",
+            "zip": "assets/cameras/thumbs/nyc-dot-queens-blvd-yellowstone-blvd-37.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/sharx-security-demo-live-cam-rotary-traffic-circ-27.jpg",
+            "size": 26549,
+            "sha256": "767c7871d283f979cd3dd9f38e7c3ae6f7bbfd12b2174ab0eefcdf5b5d87bf12",
+            "zip": "assets/cameras/thumbs/sharx-security-demo-live-cam-rotary-traffic-circ-27.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/shibuya-scramble-crossing-live-camera-live-ann-13.jpg",
+            "size": 28194,
+            "sha256": "2c359df099329b0629a182b5b5ab7ef03a6688479765aab344fd4da5ab2378ee",
+            "zip": "assets/cameras/thumbs/shibuya-scramble-crossing-live-camera-live-ann-13.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/shibuya-scramble-crossing-tokyo-japan-live-cam-12.jpg",
+            "size": 21263,
+            "sha256": "d4d816702ee114159133ff49fee2cfcde18364f9c5c6b816b6a175fe803822a7",
+            "zip": "assets/cameras/thumbs/shibuya-scramble-crossing-tokyo-japan-live-cam-12.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/times-square-1560-broadway-view-live-21.jpg",
+            "size": 14293,
+            "sha256": "b5f15fccf14274bf22c310b03f041173a72f1eae7100b4d2c003bb83cc2a03d5",
+            "zip": "assets/cameras/thumbs/times-square-1560-broadway-view-live-21.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/times-square-duffy-square-4k-view-live-24.jpg",
+            "size": 25269,
+            "sha256": "139e322c0a712cfabc61b308e06678cb8dcb6ad4e07b9ec5a0d223bb09445c7c",
+            "zip": "assets/cameras/thumbs/times-square-duffy-square-4k-view-live-24.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/times-square-live-cam-new-york-city-lofi-hip-hop-23.jpg",
+            "size": 31452,
+            "sha256": "812f94c767237d845d59ce82741306fc22ebfbc7c1af856f67fe5a99caa35003",
+            "zip": "assets/cameras/thumbs/times-square-live-cam-new-york-city-lofi-hip-hop-23.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/tokyo-live-camera-tokyo-bay-4k-with-lofi-and-sof-18.jpg",
+            "size": 20351,
+            "sha256": "5cb2b43c1945c3a8e1336563d6eac8974347bd021560ca9c3e1ff39283256179",
+            "zip": "assets/cameras/thumbs/tokyo-live-camera-tokyo-bay-4k-with-lofi-and-sof-18.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/tokyo-streets-24-7-shinjuku-shibuya-ikebukuro-et-14.jpg",
+            "size": 21100,
+            "sha256": "ff7102adac48c5806c67eee933047513918884e0e28c964fc220c760060dfd39",
+            "zip": "assets/cameras/thumbs/tokyo-streets-24-7-shinjuku-shibuya-ikebukuro-et-14.jpg",
+            "in": "repo"
+        },
+        {
             "path": "cameras/thumbs/town-square-webcam-northeast-seejh-ai-5.jpg",
-            "size": 29254,
-            "sha256": "fdf761230e07c505d7e09add252aacefeaaa855feda7e34797b981e736f21258",
+            "size": 30727,
+            "sha256": "c91efe7e1b6908aea78f6993a267aec5d71ff8958c33fb60d7ce9aa0952e444e",
             "zip": "assets/cameras/thumbs/town-square-webcam-northeast-seejh-ai-5.jpg",
             "in": "repo"
         },
@@ -168,5 +350,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-04T19:29:10+00:00"
+    "saved": "2026-12-04T19:46:35+00:00"
 }

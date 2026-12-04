@@ -5,15 +5,15 @@
     },
     "name": "2 · Ask the cameras (live)",
     "description": "Pick open cameras, type what to watch for, see live previews, alerts, answers and the two-layer cost metrics.",
-    "published_version": 3,
-    "updated": "2026-12-04 19:23:06",
+    "published_version": 4,
+    "updated": "2026-12-04 19:45:28",
     "graph": {
         "nodes": [
             {
                 "id": "studio",
                 "type": "ws-ask-the-cameras-studio",
-                "x": 440,
-                "y": 80,
+                "x": 420,
+                "y": 120,
                 "params": {
                     "watcher_node": "watch"
                 },
@@ -22,8 +22,8 @@
             {
                 "id": "list",
                 "type": "project-assets",
-                "x": -480,
-                "y": 20,
+                "x": -380,
+                "y": 120,
                 "params": {
                     "files": "cameras/cameras.json"
                 },
@@ -33,10 +33,12 @@
                 "id": "watch",
                 "type": "ws-camera-watcher-two-layer",
                 "x": 0,
-                "y": -20,
+                "y": 120,
                 "params": {
                     "watch": "",
                     "sample_fps": 1,
+                    "preview_fps": 1,
+                    "stream_height": 480,
                     "minutes": 60
                 },
                 "title": "Camera watcher (two-layer)"

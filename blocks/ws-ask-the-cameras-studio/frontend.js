@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Ask the Cameras studio (ws-ask-the-cameras-studio) · version 5 · view, JavaScript: function render(ctx)
+// Ask the Cameras studio (ws-ask-the-cameras-studio) · version 11 · view, JavaScript: function render(ctx)
 // One screen to run the demo: a prompt box (watch for / ask about the past), the open-camera list with a few selected, their live previews, the stack of things to detect, alerts with frames, and the two
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-04
@@ -28,10 +28,10 @@ function studio(ctx) {
   var CATALOG = ctx.params.catalog || 'cameras/cameras.json';
   var MAXCAM = +ctx.params.max_cameras || 4;
   var S = ctx.state || {};
-  var st = { sel: S.sel || null, stack: S.stack || [], mode: S.mode || 'watch' };
+  var st = { sel: S.sel || null, stack: S.stack || [], mode: S.mode || 'watch', pf: S.pf || 1 };
   var catalog = [], frames = {}, state = null, events = [], seenEv = {}, answers = [], seenAns = {}, descs = {}, busy = false, msg = '';
 
-  function persist(sync) { try { ctx.saveState && ctx.saveState({ sel: st.sel, stack: st.stack, mode: st.mode }, !!sync); } catch (e) {} }
+  function persist(sync) { try { ctx.saveState && ctx.saveState({ sel: st.sel, stack: st.stack, mode: st.mode, pf: st.pf }, !!sync); } catch (e) {} }
   function running() { return !!(ctx.run && ctx.run.active); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -76,6 +76,19 @@ function studio(ctx) {
     '.an{padding:8px;border-radius:8px;margin-bottom:6px;border-left:3px solid var(--ac);background:var(--pn2)}.an .q{font-weight:600}.an ul{margin:4px 0 0 16px;padding:0;color:var(--mu);font-size:11.5px}' +
     '.mt{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}.k{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 10px}.k .v{font-size:18px;font-weight:700}.k .l{color:var(--mu);font-size:11px}.k.hl{border-color:var(--ok)}.k.hl .v{color:var(--ok)}' +
     '.empty{color:var(--mu);font-size:12px;padding:6px}.msg{color:var(--wa);font-size:12px}' +
+    '.pf{background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:6px;font-size:11px;padding:1px 4px;margin-left:4px}' +
+    '.ev{cursor:pointer}.ev:hover{background:var(--ln)}' +
+    '.md{position:fixed;inset:0;background:rgba(5,8,12,.78);display:flex;align-items:center;justify-content:center;z-index:20;padding:18px}' +
+    '.mdb{background:var(--pn);border:1px solid var(--ln);border-radius:14px;width:100%;max-width:1400px;max-height:100%;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}' +
+    '.mdi{background:#000;display:flex;align-items:center;justify-content:center;min-height:300px;position:relative}.mdi img{max-width:100%;max-height:78vh;display:block}' +
+    '.mdi .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}.mdi .nav.l{left:10px}.mdi .nav.r{right:10px}' +
+    '.mdm{padding:14px 16px;overflow:auto;max-height:86vh;font-size:12.5px}.mdm h4{margin:0 0 2px;font-size:16px}.mdm .sub{color:var(--mu);margin-bottom:10px}' +
+    '.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:8px 0}.kv b{color:var(--mu);font-weight:600}.kv span{word-break:break-word}' +
+    '.mdm table{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0}.mdm td,.mdm th{padding:3px 6px;border-bottom:1px solid var(--ln);text-align:left}.mdm th{color:var(--mu);font-weight:600}' +
+    '.mdm pre{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px;max-height:220px;overflow:auto;font-size:11px;white-space:pre-wrap;user-select:text}' +
+    '.mdm .row{display:flex;gap:8px;align-items:center;margin-top:10px}.mdx{position:absolute;top:10px;right:12px;font-size:20px;color:#fff;cursor:pointer;z-index:2}' +
+    '.chipc{display:inline-block;background:var(--pn2);border-radius:99px;padding:1px 8px;margin:0 4px 4px 0}' +
+    '.cf{width:100%;margin:0 0 8px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:6px 9px;font-size:12px;outline:none}.cf:focus{border-color:var(--ac)}' +
     '</style>' +
     '<div class="ac" id="ac">' +
     ' <div class="hd"><div><div class="t">Ask the Cameras</div><div class="s">Edge detector on every frame · vision-language model only when the scene changes</div></div><div class="sp"></div>' +
@@ -83,11 +96,13 @@ function studio(ctx) {
     ' <div class="pr"><div class="prow"><div class="seg" id="seg"><b data-m="watch">Watch for</b><b data-m="ask">Ask about the past</b></div>' +
     '  <input id="q" placeholder="e.g. someone standing in the bike lane"><button class="btn" id="add">Add</button></div>' +
     '  <div class="chips" id="chips"></div><div class="msg" id="msg"></div></div>' +
-    ' <div class="mn"><div class="col"><h3><span>Cameras</span><span id="ncam"></span></h3><div id="cams"></div></div>' +
-    '  <div class="col"><h3><span>Live · heads blurred</span><span id="vst"></span></h3><div class="lv" id="lv"></div></div>' +
+    ' <div class="mn"><div class="col"><h3><span>Cameras</span><span id="ncam"></span></h3><input id="cf" class="cf" placeholder="Filter: name or place"><div id="cams"></div></div>' +
+    '  <div class="col"><h3><span>Live · heads blurred</span><span><span id="vst"></span> · preview <select id="pf" class="pf"><option value="1">1 fps</option><option value="2">2 fps</option><option value="5">5 fps</option><option value="10">10 fps</option></select></span></h3><div class="lv" id="lv"></div></div>' +
     '  <div class="col"><h3><span>Things to detect</span><span id="nst"></span></h3><div id="stk"></div><h3 style="margin-top:14px"><span>Alerts &amp; answers</span><span id="nev"></span></h3><div id="feed"></div></div></div>' +
     ' <div class="mt" id="mt"></div>' +
+    ' <div class="md" id="md" style="display:none"><span class="mdx" id="mdx" title="Close (Esc)">✕</span><div class="mdb"><div class="mdi"><img id="mdimg" alt=""><button class="nav l" id="mdp" title="Newer (←)">‹</button><button class="nav r" id="mdn" title="Older (→)">›</button></div><div class="mdm" id="mdm"></div></div></div>' +
     '</div>';
+  ctx.el.style.position = ctx.el.style.position || 'relative';
   var $ = function (id) { return ctx.el.querySelector('#' + id); };
   var CHIPS = { watch: ['more than 5 people', 'a delivery truck stopping', 'someone standing in the bike lane', 'a dog', 'a bus at the stop', 'more than 8 vehicles'],
     ask: ['When did a delivery truck stop here?', 'Show me moments with more than 5 people', 'Was anyone cycling?', 'When was the street empty?'] };
@@ -123,9 +138,11 @@ function studio(ctx) {
   }
   function drawCams() {
     var box = $('cams'); box.innerHTML = '';
-    $('ncam').textContent = (st.sel || []).length + ' / ' + MAXCAM + ' selected';
+    $('ncam').textContent = (st.sel || []).length + ' / ' + MAXCAM + ' selected · ' + catalog.length;
+    var f = ($('cf').value || '').toLowerCase().trim();
     catalog.forEach(function (c) {
       var on = st.sel.indexOf(c.id) >= 0;
+      if (f && !on && (c.name + ' ' + (c.place || '') + ' ' + (c.source || '')).toLowerCase().indexOf(f) < 0) return;
       var d = document.createElement('div');
       d.className = 'cam' + (on ? ' on' : '');
       d.innerHTML = '<span class="ck"></span><img alt=""><div><div class="n">' + esc(c.name) + '</div><div class="m">' + esc(c.place || '') +
@@ -135,6 +152,7 @@ function studio(ctx) {
         var i = st.sel.indexOf(c.id);
         if (i >= 0) st.sel.splice(i, 1);
         else { if (st.sel.length >= MAXCAM) { say('At most ' + MAXCAM + ' cameras at a time: deselect one first.'); return; } st.sel.push(c.id); }
+        selChangedAt = Date.now();
         persist(); drawCams(); drawLive();
         if (running() && ctx.send) ctx.send('control', { op: 'cameras', cameras: selCams() }).catch(function (e) { say('Could not reach the watcher: ' + (e && e.message || e)); });
       };
@@ -173,7 +191,8 @@ function studio(ctx) {
         var im = tl.el.querySelector('img'); im.src = 'data:image/jpeg;base64,' + f.jpg; im.style.display = ''; im.style.opacity = 1;
         var w = tl.el.querySelector('.wait'); if (w) w.remove();
         var cnt = f.counts || {}, ppl = cnt.person || 0, veh = (cnt.car || 0) + (cnt.truck || 0) + (cnt.bus || 0) + (cnt.motorcycle || 0);
-        tl.el.querySelector('.c').textContent = ppl + ' people · ' + veh + ' vehicles';
+        var ci = state && state.cameras ? state.cameras.filter(function (x) { return x.id === id; })[0] : null;
+        tl.el.querySelector('.c').textContent = ppl + ' people · ' + veh + ' vehicles' + (ci && ci.fps_in ? ' · in ' + ci.fps_in + ' fps' + (ci.height ? ' @' + ci.height + 'p' : '') : '');
       }
       var d = descs[id];
       var ds = tl.el.querySelector('.ds');
@@ -217,7 +236,8 @@ function studio(ctx) {
     items.slice(0, 40).forEach(function (it) {
       var d = document.createElement('div');
       if (it.kind === 'ev') {
-        var e = it.e; d.className = 'ev';
+        var e = it.e; d.className = 'ev'; d.title = 'Open the frame and its details';
+        (function (id) { d.onclick = function () { openEv(id); }; })(e.id);
         d.innerHTML = (e.thumb ? '<img src="data:image/jpeg;base64,' + e.thumb + '">' : '') + '<div><div><span class="lay ' + e.layer + '">' + (e.layer === 'detector' ? '⚡' : '🧠') + '</span> <b>' + esc(e.text) + '</b></div><div class="w">' + esc(e.time) + ' · ' +
           esc(e.cam_name) + (e.latency_s != null ? ' · ' + e.latency_s + ' s' : '') + '</div><div class="w">' + esc(e.why || '') + '</div></div>';
       } else {
@@ -228,6 +248,62 @@ function studio(ctx) {
       box.appendChild(d);
     });
   }
+  /* ---------------------------------------------------------------- alert details */
+  var shown = null, images = {}, selChangedAt = 0, stackSentTo = null;
+  function evList() { return events.slice().sort(function (a, b) { return b.t - a.t; }); }
+  function openEv(id) {
+    var L = evList(), i = -1;
+    for (var k = 0; k < L.length; k++) if (L[k].id === id) i = k;
+    if (i < 0) return;
+    shown = id;
+    var e = L[i], md = $('md');
+    $('mdimg').src = 'data:image/jpeg;base64,' + (images[e.id] || e.image || e.thumb || '');
+    $('mdp').style.visibility = i > 0 ? 'visible' : 'hidden';
+    $('mdn').style.visibility = i < L.length - 1 ? 'visible' : 'hidden';
+    $('mdp').onclick = function () { openEv(L[i - 1].id); };
+    $('mdn').onclick = function () { openEv(L[i + 1].id); };
+    function row(k, v) { return v == null || v === '' ? '' : '<b>' + esc(k) + '</b><span>' + v + '</span>'; }
+    var counts = e.counts ? Object.keys(e.counts).sort(function (a, b) { return e.counts[b] - e.counts[a]; }).map(function (k) { return '<span class="chipc">' + esc(k) + ' ' + e.counts[k] + '</span>'; }).join('') : '';
+    var dets = (e.boxes || []).slice().sort(function (a, b) { return b.conf - a.conf; });
+    var meta = {}; Object.keys(e).forEach(function (k) { if (k !== 'image' && k !== 'thumb') meta[k] = e[k]; });
+    $('mdm').innerHTML = '<h4>' + (e.layer === 'detector' ? '⚡ ' : '🧠 ') + esc(e.text) + '</h4><div class="sub">Alert ' + esc(e.id) + ' · ' + (i + 1) + ' of ' + L.length + ' · ' + esc(e.cam_name || '') + '</div>' +
+      '<div class="kv">' +
+      row('Frame captured', esc(e.frame_captured || (e.t_frame ? new Date(e.t_frame * 1000).toISOString() : ''))) +
+      row('Alert raised', esc(e.alert_raised || new Date(e.t * 1000).toISOString())) +
+      row('Latency', e.latency_s != null ? e.latency_s + ' s from capture to alert' : '') +
+      row('Layer', e.layer === 'detector' ? '⚡ Detector (' + esc(e.detector || 'YOLO') + (e.device ? ' on ' + esc(e.device) : '') + ')' : '🧠 Vision-language model' + (e.vlm_model ? ' (' + esc(e.vlm_model) + ')' : '')) +
+      row('Why', esc(e.why || '')) +
+      row('Rule', e.rule && e.rule.op ? esc(e.rule.op + ' ' + e.rule.n) + (e.counted != null ? ' · counted ' + e.counted : '') : '') +
+      row('Description', e.description ? esc(e.description) + (e.vlm_s ? ' <span style="color:var(--mu)">(' + e.vlm_s + ' s)</span>' : '') : '') +
+      row('Camera', esc(e.cam_name || e.cam || '')) +
+      row('Place', esc(e.cam_place || '')) +
+      row('Source', e.cam_url ? '<span style="font-family:monospace;font-size:11px">' + esc(e.cam_url) + '</span>' : '') +
+      row('Frame', e.frame_size ? e.frame_size[0] + ' × ' + e.frame_size[1] + ' px' : '') +
+      row('Stream', e.stream_fps_in ? e.stream_fps_in + ' fps received' + (e.stream_height ? ' @ ' + e.stream_height + 'p' : '') : '') +
+      row('Scene change', e.change != null ? String(e.change) : '') +
+      row('Counts', counts) +
+      '</div>' +
+      (dets.length ? '<b style="color:var(--mu)">Detections (' + dets.length + ')</b><table><tr><th>Class</th><th>Confidence</th><th>Box x1,y1 → x2,y2</th></tr>' +
+        dets.slice(0, 40).map(function (d) { return '<tr><td>' + esc(d.cls) + '</td><td>' + Math.round(d.conf * 100) + '%</td><td style="font-family:monospace">' + d.box.join(', ') + '</td></tr>'; }).join('') + '</table>' : '') +
+      '<div class="row"><b style="color:var(--mu)">Metadata (JSON)</b><button class="btn gh" id="mdc" style="padding:4px 10px;font-size:12px">Copy</button></div><pre id="mdj">' + esc(JSON.stringify(meta, null, 1)) + '</pre>' +
+      '<div style="color:var(--mu);font-size:11.5px">The frame and this metadata are also saved with the run: Results › events › ' + esc(e.id) + '.jpg and ' + esc(e.id) + '.json. Heads are blurred; no one is identified.</div>';
+    $('mdc').onclick = function () {
+      var txt = JSON.stringify(meta, null, 1);
+      function sel() { var r = document.createRange(); r.selectNodeContents($('mdj')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); say('Metadata selected: press Ctrl+C (⌘C) to copy.'); }
+      try { navigator.clipboard.writeText(txt).then(function () { say('Metadata copied.'); }, sel); } catch (x) { sel(); }
+    };
+    md.style.display = 'flex';
+  }
+  function closeEv() { shown = null; $('md').style.display = 'none'; }
+  $('mdx').onclick = closeEv;
+  $('md').onclick = function (ev) { if (ev.target === $('md')) closeEv(); };
+  document.addEventListener('keydown', function (ev) {
+    if (!shown) return;
+    if (ev.key === 'Escape') closeEv();
+    else if (ev.key === 'ArrowLeft' && $('mdp').style.visibility === 'visible') $('mdp').click();
+    else if (ev.key === 'ArrowRight' && $('mdn').style.visibility === 'visible') $('mdn').click();
+  });
+
   function fmt(v, d, pre, suf) { return v == null ? '–' : (pre || '') + (+v).toFixed(d == null ? 0 : d) + (suf || ''); }
   function drawMetrics() {
     var m = (state && state.metrics) || {};
@@ -280,10 +356,18 @@ function studio(ctx) {
     if (!st.sel || !st.sel.length) { say('Select at least one camera.'); return; }
     if (!ctx.run) { say('This view cannot start runs here.'); return; }
     busy = true; persist(true); drawHead();
-    var prm = {}; prm[NODE] = { cameras: JSON.stringify(selCams()), watch: st.stack.map(function (s) { return s.text; }).join('\n') };
+    var prm = {}; prm[NODE] = { cameras: JSON.stringify(selCams()), watch: st.stack.map(function (s) { return s.text; }).join('\n'),
+      preview_fps: +st.pf || 1, sample_fps: Math.min(5, +st.pf || 1) };
     ctx.run({ params: prm }).then(function () { busy = false; frames = {}; events = []; seenEv = {}; answers = []; seenAns = {}; descs = {}; tiles = {}; $('lv').innerHTML = ''; drawLive(); drawHead(); },
       function (e) { busy = false; drawHead(); say(e && e.message ? e.message : 'Could not start the run.'); });
   }
+  $('cf').oninput = function () { drawCams(); };
+  $('pf').value = String(st.pf || 1);
+  $('pf').onchange = function () {
+    st.pf = +$('pf').value; persist();
+    if (running() && ctx.send) ctx.send('control', { op: 'rate', preview_fps: st.pf, sample_fps: Math.min(5, st.pf) })
+      .then(function () { say('Preview now ' + st.pf + ' fps per camera.'); }, function (e) { say('Could not reach the watcher: ' + (e && e.message || e)); });
+  };
   $('add').onclick = submit;
   $('q').onkeydown = function (e) { if (e.key === 'Enter') submit(); };
   $('go').onclick = startStop;
@@ -299,8 +383,22 @@ function studio(ctx) {
       if (it.channel === 'frame' && d.cam && !gotFrame[d.cam]) { gotFrame[d.cam] = 1; frames[d.cam] = d; }
       else if (it.channel === 'state' && !gotState) { gotState = true; state = d; }
       else if (it.channel === 'event' && d.id && !seenEv[d.id]) { seenEv[d.id] = 1; events.push(d); }
+      else if (it.channel === 'event_image' && d.id && !images[d.id]) { images[d.id] = d.jpg; if (shown === d.id) $('mdimg').src = 'data:image/jpeg;base64,' + d.jpg; }
       else if (it.channel === 'answer') { var key = d.q + '|' + d.text; if (!seenAns[key]) { seenAns[key] = 1; answers.push(Object.assign({ t: Date.now() / 1000 }, d)); } }
       else if (it.channel === 'desc' && d.cam && (!descs[d.cam] || descs[d.cam].time < d.time)) descs[d.cam] = d;
+    }
+    if (state && running() && state.cameras && state.cameras.length && Date.now() - selChangedAt > 8000) {
+      var runIds = state.cameras.map(function (c) { return c.id; });
+      if (runIds.slice().sort().join('|') !== (st.sel || []).slice().sort().join('|')) {   // show what the session watches
+        st.sel = runIds; persist(); drawCams(); drawLive();
+      }
+    }
+    if (state && running() && state.watch && ctx.send && stackSentTo !== ctx.run.id) {
+      stackSentTo = ctx.run.id;                         // prompts typed here that the session does not have yet
+      st.stack.forEach(function (s) {
+        if (!state.watch.some(function (w) { return w.text.toLowerCase() === s.text.toLowerCase(); }))
+          ctx.send('control', { op: 'add', text: s.text }).catch(function () {});
+      });
     }
     if (state && running() && state.watch) {
       state.watch.forEach(function (w) { if (!st.stack.some(function (s) { return s.text.toLowerCase() === w.text.toLowerCase(); })) st.stack.push({ text: w.text }); });

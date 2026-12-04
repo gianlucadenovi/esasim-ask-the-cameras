@@ -1,6 +1,6 @@
 # Camera watcher (two-layer)
 
-Live session over a few open cameras: YOLO (TensorRT) on every frame, a vision-language model only on frames that changed, a stack of things to detect added in plain language while it runs, alerts, qu
+Live session over a few open cameras: YOLO (TensorRT) on every sampled frame, a vision-language model only on frames that changed, a stack of things to detect added in plain language while it runs, al
 
 Start it from the Ask the Cameras studio (it sets Cameras and Watch for). Prompts that are counts or plain objects ("more than 5 people", "a dog") are checked by the detector alone; the rest ("someone standing in the bike lane") by the VLM, only on frames whose content changed. Run 0 · Set up the NVIDIA worker first. Faces are never identified: heads are blurred in everything streamed or saved.
 
@@ -8,7 +8,7 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 
 | | |
 |---|---|
-| Block | `ws-camera-watcher-two-layer` · version 2 |
+| Block | `ws-camera-watcher-two-layer` · version 7 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 | Runs on | Any worker, NVIDIA GPU |
@@ -34,8 +34,9 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 | `cameras` Cameras (JSON list of {id, name, url}, or URLs) | textarea | `""` | Set by the studio; empty: the catalog's preselected cameras |
 | `watch` Watch for (one per line) | textarea | `""` | Set by the studio; more can be added while it runs |
 | `sample_fps` Frames analysed per second (per camera) | number | `1` |  |
-| `preview_fps` Preview frames per second | number | `1` |  |
+| `preview_fps` Preview frames per second | number | `1` | The studio can change it while the session runs |
 | `preview_width` Preview width (px) | number | `512` |  |
+| `stream_height` Stream height asked of YouTube (px) | number | `480` | Lower = less decoding on the worker's CPU; the 640 px detector needs no more than 480-720 |
 | `vlm` Vision-language model | select | `"Qwen/Qwen3-VL-4B-Instruct"` |  |
 | `vlm_quant` VLM precision | select | `"none"` |  |
 | `change_threshold` Change needed to call the VLM | number | `2` | Objects appearing, leaving or moving cells of an 8x6 grid; 0 = every frame |

@@ -6,7 +6,7 @@
     "icon": "eye",
     "side": "backend",
     "customizable": true,
-    "summary": "Live session over a few open cameras: YOLO (TensorRT) on every frame, a vision-language model only on frames that changed, a stack of things to detect added in plain language while it runs, alerts, qu",
+    "summary": "Live session over a few open cameras: YOLO (TensorRT) on every sampled frame, a vision-language model only on frames that changed, a stack of things to detect added in plain language while it runs, al",
     "help": "Start it from the Ask the Cameras studio (it sets Cameras and Watch for). Prompts that are counts or plain objects (\"more than 5 people\", \"a dog\") are checked by the detector alone; the rest (\"someone standing in the bike lane\") by the VLM, only on frames whose content changed. Run 0 · Set up the NVIDIA worker first. Faces are never identified: heads are blurred in everything streamed or saved.",
     "inputs": [
         {
@@ -70,7 +70,7 @@
             "type": "number",
             "default": 1,
             "min": 0.2,
-            "max": 10
+            "max": 5
         },
         {
             "key": "preview_fps",
@@ -78,7 +78,8 @@
             "type": "number",
             "default": 1,
             "min": 0.2,
-            "max": 5
+            "max": 10,
+            "help": "The studio can change it while the session runs"
         },
         {
             "key": "preview_width",
@@ -87,6 +88,15 @@
             "default": 512,
             "min": 240,
             "max": 1280
+        },
+        {
+            "key": "stream_height",
+            "label": "Stream height asked of YouTube (px)",
+            "type": "number",
+            "default": 480,
+            "min": 144,
+            "max": 1080,
+            "help": "Lower = less decoding on the worker's CPU; the 640 px detector needs no more than 480-720"
         },
         {
             "key": "vlm",
@@ -174,6 +184,6 @@
         "deno"
     ],
     "esasim": {
-        "version": 2
+        "version": 7
     }
 }
