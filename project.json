@@ -7,9 +7,60 @@
     "name": "Ask the Cameras",
     "description": "Public webcams watched by a two-layer system: a cheap always-on detector (YOLO, TensorRT on NVIDIA) counts people and vehicles, and a small vision-language model (Qwen3-VL) describes only the frames that changed, so you can ask questions in plain language and set standing alerts, with cost and latency shown live.",
     "type": "research",
-    "cover": "c2",
-    "cover_file": "assets/cover.svg",
+    "cover": "upload",
+    "cover_file": "assets/cover.jpg",
     "readme": "README.md",
-    "blueprints": [],
-    "blocks": []
+    "blueprints": [
+        {
+            "name": "0 · Set up the NVIDIA worker",
+            "file": "blueprints/0-set-up-the-nvidia-worker.json",
+            "published_version": 2,
+            "nodes": 4
+        },
+        {
+            "name": "1 · Find open cameras",
+            "file": "blueprints/1-find-open-cameras.json",
+            "published_version": 1,
+            "nodes": 3
+        },
+        {
+            "name": "2 · Ask the cameras (live)",
+            "file": "blueprints/2-ask-the-cameras-live.json",
+            "published_version": 1,
+            "nodes": 3
+        },
+        {
+            "name": "Maintenance · README pictures",
+            "file": "blueprints/maintenance-readme-pictures.json",
+            "published_version": 1,
+            "nodes": 3
+        }
+    ],
+    "blocks": [
+        {
+            "id": "ws-camera-ai-worker-setup-nvidia",
+            "version": 4,
+            "name": "Camera AI worker setup (NVIDIA)"
+        },
+        {
+            "id": "ws-open-camera-catalog",
+            "version": 2,
+            "name": "Open camera catalog"
+        },
+        {
+            "id": "ws-ask-the-cameras-studio",
+            "version": 1,
+            "name": "Ask the Cameras studio"
+        },
+        {
+            "id": "ws-camera-watcher-two-layer",
+            "version": 1,
+            "name": "Camera watcher (two-layer)"
+        },
+        {
+            "id": "ws-readme-pictures-ask-the-cameras",
+            "version": 1,
+            "name": "README pictures (Ask the Cameras)"
+        }
+    ]
 }

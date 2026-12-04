@@ -1,0 +1,71 @@
+{
+    "id": "ws-readme-pictures-ask-the-cameras",
+    "version": "1",
+    "name": "README pictures (Ask the Cameras)",
+    "category": "Processing",
+    "icon": "image",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Composes the README's example pictures from the project's own results on this worker: camera contact sheet, alert frames, a live detection frame and the head-blur example.",
+    "help": "Run it on the worker that ran the runs it names (it reads their folders). Keep its output in the assets folder readme.",
+    "inputs": [
+        {
+            "id": "catalog",
+            "label": "Camera catalog",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "json",
+                "jpg"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "id": "pictures",
+            "label": "Pictures",
+            "type": "files",
+            "formats": [
+                "jpg"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "alert_run",
+            "label": "Live session run",
+            "type": "number",
+            "default": 1448
+        },
+        {
+            "key": "live_run",
+            "label": "Setup run with a live frame",
+            "type": "number",
+            "default": 1442
+        },
+        {
+            "key": "privacy_run",
+            "label": "Setup run with the sample frame",
+            "type": "number",
+            "default": 1441
+        },
+        {
+            "key": "jobs_dir",
+            "label": "Run folders",
+            "type": "text",
+            "default": "",
+            "help": "Empty: this worker's own"
+        }
+    ],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "numpy",
+        "opencv-python-headless"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

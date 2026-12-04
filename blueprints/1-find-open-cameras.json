@@ -1,0 +1,72 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 178
+    },
+    "name": "1 · Find open cameras",
+    "description": "Lists live public cameras, checks each one, and saves the camera list with thumbnails into the project's assets for the studio.",
+    "published_version": 1,
+    "updated": "2026-12-04 18:50:55",
+    "graph": {
+        "nodes": [
+            {
+                "id": "catalog",
+                "type": "ws-open-camera-catalog",
+                "x": 0,
+                "y": 100,
+                "params": [],
+                "title": "Open camera catalog",
+                "keep": {
+                    "folder": "cameras",
+                    "ports": [
+                        "catalog"
+                    ]
+                }
+            },
+            {
+                "id": "list",
+                "type": "table-view",
+                "x": 380,
+                "y": 0,
+                "params": [],
+                "title": "Cameras found"
+            },
+            {
+                "id": "thumbs",
+                "type": "image-view",
+                "x": 380,
+                "y": 220,
+                "params": [],
+                "title": "Thumbnails (heads blurred)"
+            }
+        ],
+        "edges": [
+            {
+                "id": "catalog.table>list.data",
+                "from": {
+                    "node": "catalog",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "list",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "catalog.catalog>thumbs.images",
+                "from": {
+                    "node": "catalog",
+                    "port": "catalog"
+                },
+                "to": {
+                    "node": "thumbs",
+                    "port": "images"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

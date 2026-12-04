@@ -1,0 +1,179 @@
+{
+    "id": "ws-camera-watcher-two-layer",
+    "version": "1",
+    "name": "Camera watcher (two-layer)",
+    "category": "AI",
+    "icon": "eye",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Live session over a few open cameras: YOLO (TensorRT) on every frame, a vision-language model only on frames that changed, a stack of things to detect added in plain language while it runs, alerts, qu",
+    "help": "Start it from the Ask the Cameras studio (it sets Cameras and Watch for). Prompts that are counts or plain objects (\"more than 5 people\", \"a dog\") are checked by the detector alone; the rest (\"someone standing in the bike lane\") by the VLM, only on frames whose content changed. Run 0 · Set up the NVIDIA worker first. Faces are never identified: heads are blurred in everything streamed or saved.",
+    "inputs": [
+        {
+            "id": "catalog",
+            "label": "Camera catalog",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "json"
+            ],
+            "help": "cameras/cameras.json from the project's assets: its preselected cameras are used when Cameras is empty"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "events",
+            "label": "Alerts",
+            "type": "items",
+            "formats": [
+                "jsonl",
+                "jpg"
+            ]
+        },
+        {
+            "id": "moments",
+            "label": "Described moments",
+            "type": "items",
+            "formats": [
+                "jsonl",
+                "jpg"
+            ]
+        },
+        {
+            "id": "metrics",
+            "label": "Session",
+            "type": "metrics",
+            "formats": [
+                "json"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "cameras",
+            "label": "Cameras (JSON list of {id, name, url}, or URLs)",
+            "type": "textarea",
+            "default": "",
+            "help": "Set by the studio; empty: the catalog's preselected cameras"
+        },
+        {
+            "key": "watch",
+            "label": "Watch for (one per line)",
+            "type": "textarea",
+            "default": "",
+            "help": "Set by the studio; more can be added while it runs"
+        },
+        {
+            "key": "sample_fps",
+            "label": "Frames analysed per second (per camera)",
+            "type": "number",
+            "default": 1,
+            "min": 0.2,
+            "max": 10
+        },
+        {
+            "key": "preview_fps",
+            "label": "Preview frames per second",
+            "type": "number",
+            "default": 1,
+            "min": 0.2,
+            "max": 5
+        },
+        {
+            "key": "preview_width",
+            "label": "Preview width (px)",
+            "type": "number",
+            "default": 512,
+            "min": 240,
+            "max": 1280
+        },
+        {
+            "key": "vlm",
+            "label": "Vision-language model",
+            "type": "select",
+            "default": "Qwen/Qwen3-VL-4B-Instruct",
+            "options": [
+                "Qwen/Qwen3-VL-4B-Instruct",
+                "Qwen/Qwen3-VL-2B-Instruct",
+                "Qwen/Qwen3-VL-8B-Instruct",
+                "Qwen/Qwen2.5-VL-3B-Instruct",
+                "none"
+            ]
+        },
+        {
+            "key": "vlm_quant",
+            "label": "VLM precision",
+            "type": "select",
+            "default": "none",
+            "options": [
+                "none",
+                "8-bit",
+                "4-bit"
+            ]
+        },
+        {
+            "key": "change_threshold",
+            "label": "Change needed to call the VLM",
+            "type": "number",
+            "default": 2,
+            "min": 0,
+            "max": 50,
+            "help": "Objects appearing, leaving or moving cells of an 8x6 grid; 0 = every frame"
+        },
+        {
+            "key": "vlm_max_gap_s",
+            "label": "Describe at least every (s)",
+            "type": "number",
+            "default": 120,
+            "min": 10,
+            "max": 3600
+        },
+        {
+            "key": "alert_cooldown_s",
+            "label": "Same alert again after (s)",
+            "type": "number",
+            "default": 30,
+            "min": 0,
+            "max": 3600
+        },
+        {
+            "key": "max_cameras",
+            "label": "Most cameras",
+            "type": "number",
+            "default": 4,
+            "min": 1,
+            "max": 8
+        },
+        {
+            "key": "minutes",
+            "label": "Session length (minutes)",
+            "type": "number",
+            "default": 60,
+            "min": 1,
+            "max": 600
+        },
+        {
+            "key": "gpu_cost_per_hour",
+            "label": "GPU $ per hour (for the cost metrics)",
+            "type": "number",
+            "default": 0.9,
+            "min": 0,
+            "max": 50
+        }
+    ],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "packages": [
+        "numpy",
+        "opencv-python-headless",
+        "pillow",
+        "yt-dlp[default]",
+        "deno"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

@@ -1,0 +1,74 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 180
+    },
+    "name": "Maintenance · README pictures",
+    "description": "Rebuilds the README's example pictures from the project's own runs (run it on Server2 PC).",
+    "published_version": 1,
+    "updated": "2026-12-04 19:09:36",
+    "graph": {
+        "nodes": [
+            {
+                "id": "cams",
+                "type": "project-assets",
+                "x": -360,
+                "y": 80,
+                "params": {
+                    "files": "cameras/cameras.json, cameras/thumbs/*.jpg"
+                },
+                "title": "Camera list and thumbnails"
+            },
+            {
+                "id": "pics",
+                "type": "ws-readme-pictures-ask-the-cameras",
+                "x": 0,
+                "y": 80,
+                "params": [],
+                "title": "README pictures",
+                "keep": {
+                    "folder": "readme",
+                    "ports": [
+                        "pictures"
+                    ]
+                }
+            },
+            {
+                "id": "show",
+                "type": "image-view",
+                "x": 360,
+                "y": 80,
+                "params": [],
+                "title": "Pictures"
+            }
+        ],
+        "edges": [
+            {
+                "id": "cams.files>pics.catalog",
+                "from": {
+                    "node": "cams",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "pics",
+                    "port": "catalog"
+                }
+            },
+            {
+                "id": "pics.pictures>show.images",
+                "from": {
+                    "node": "pics",
+                    "port": "pictures"
+                },
+                "to": {
+                    "node": "show",
+                    "port": "images"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

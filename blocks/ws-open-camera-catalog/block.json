@@ -1,0 +1,76 @@
+{
+    "id": "ws-open-camera-catalog",
+    "version": "1",
+    "name": "Open camera catalog",
+    "category": "Data",
+    "icon": "camera",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Lists open public cameras (YouTube live channels, HLS/RTSP streams, still-image cams), opens each once, counts people and vehicles, and saves cameras.json with head-blurred thumbnails for the studio.",
+    "help": "Keep its Catalog output in the project's assets (folder \"cameras\"): Ask the Cameras reads cameras/cameras.json. Busiest cameras come first and the first few are preselected. Frames are only analysed in memory; check each camera owner's terms.",
+    "inputs": [],
+    "outputs": [
+        {
+            "id": "catalog",
+            "label": "Catalog",
+            "type": "files",
+            "formats": [
+                "json",
+                "jpg"
+            ],
+            "help": "cameras.json and thumbs/*.jpg"
+        },
+        {
+            "id": "table",
+            "label": "Cameras",
+            "type": "table",
+            "formats": [
+                "csv"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "sources",
+            "label": "Sources (Name | URL | Place, one per line)",
+            "type": "textarea",
+            "default": "Jackson Town Square | https://www.youtube.com/watch?v=1EiC9bvVGnk | Jackson, Wyoming\nSee Jackson Hole | https://www.youtube.com/@SeeJH/streams | Jackson Hole, Wyoming\nEarthCam | https://www.youtube.com/@EarthCam/streams | EarthCam network\nShibuya | https://www.youtube.com/@ShibuyaCrossing/streams | Tokyo, Japan\nLive Japan | https://www.youtube.com/channel/UCb2v7ZYxgqGq0ViMooELQvw/streams | Japan",
+            "help": "A channel's /streams tab lists every stream live now; a single URL is one camera"
+        },
+        {
+            "key": "keywords",
+            "label": "Keep channel streams whose title has",
+            "type": "text",
+            "default": "square, street, crossing, traffic, town, avenue, plaza, times, harbor, port, beach, boardwalk, downtown, intersection, shibuya, main",
+            "help": "Comma-separated; empty keeps all"
+        },
+        {
+            "key": "max_per_channel",
+            "label": "Most cameras per channel",
+            "type": "number",
+            "default": 6,
+            "min": 1,
+            "max": 30
+        },
+        {
+            "key": "preselect",
+            "label": "Preselected cameras",
+            "type": "number",
+            "default": 3,
+            "min": 0,
+            "max": 8
+        }
+    ],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "numpy",
+        "opencv-python-headless",
+        "yt-dlp[default]",
+        "deno"
+    ],
+    "esasim": {
+        "version": 2
+    }
+}

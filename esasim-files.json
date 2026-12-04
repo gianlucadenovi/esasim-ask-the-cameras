@@ -1,0 +1,151 @@
+{
+    "esasim": {
+        "kind": "files",
+        "version": 1
+    },
+    "release": null,
+    "datasets": [],
+    "assets": [
+        {
+            "path": "cameras/cameras.json",
+            "size": 8618,
+            "sha256": "6630bc299f3d0605a50448eb92635fac8930622ddb9c0b212a9f0a058dd8ec4d",
+            "zip": "assets/cameras/cameras.json",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/earthcam-live-herald-square-new-york-city-7.jpg",
+            "size": 33590,
+            "sha256": "d110fb00c6579f77094cb02b479b6f9e6014e86701db11e2bad86254d4571db1",
+            "zip": "assets/cameras/thumbs/earthcam-live-herald-square-new-york-city-7.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/earthcam-live-lincoln-harbor-new-york-city-8.jpg",
+            "size": 10209,
+            "sha256": "476f5351bb223edeaad574a6d31abe1e1e987695dee1907353a4676e77784671",
+            "zip": "assets/cameras/thumbs/earthcam-live-lincoln-harbor-new-york-city-8.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/earthcam-live-new-orleans-street-view-11.jpg",
+            "size": 20214,
+            "sha256": "2ef8310eb44caed2d3cc8c1cb01cc793ac64b1afb32342f401a488dcf86ff40a",
+            "zip": "assets/cameras/thumbs/earthcam-live-new-orleans-street-view-11.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/earthcam-live-port-of-los-angeles-san-pedro-los--6.jpg",
+            "size": 14326,
+            "sha256": "7d399ab52d6ae7b5f1f3818eea0c8429b6c60319a8b37c2b89addfdd82e48cb6",
+            "zip": "assets/cameras/thumbs/earthcam-live-port-of-los-angeles-san-pedro-los--6.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/earthcam-live-times-square-north-4k-10.jpg",
+            "size": 36362,
+            "sha256": "da5c94ae1f22d8ba2b17bee322503cef151eb276f0a993c575ea55f1047f1cd4",
+            "zip": "assets/cameras/thumbs/earthcam-live-times-square-north-4k-10.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/earthcam-live-world-s-largest-buffalo-monument-j-9.jpg",
+            "size": 13704,
+            "sha256": "1601220ca11827b44539dc6409c230121c37ad14e5ff15b5342285efbec0f935",
+            "zip": "assets/cameras/thumbs/earthcam-live-world-s-largest-buffalo-monument-j-9.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/jackson-town-square-1.jpg",
+            "size": 25213,
+            "sha256": "6019d8f8aa569651c5448611aa39c0103af4e5097120fe8935c52cad2a346161",
+            "zip": "assets/cameras/thumbs/jackson-town-square-1.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/jackson-town-square-live-ptz-webcam-seejh-ai-4.jpg",
+            "size": 41191,
+            "sha256": "c3d777ae3dac33b88f0532de454a40cc92454c966434e3f3e6870896934029bf",
+            "zip": "assets/cameras/thumbs/jackson-town-square-live-ptz-webcam-seejh-ai-4.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/jackson-wy-town-square-north-cache-seejh-ai-3.jpg",
+            "size": 26233,
+            "sha256": "85e56725f0955ab572eae859c4cab73db74d8e7cd057b2d039f7c1f0af55b9f0",
+            "zip": "assets/cameras/thumbs/jackson-wy-town-square-north-cache-seejh-ai-3.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/live-from-jackson-s-famous-town-square-don-t-mis-2.jpg",
+            "size": 29849,
+            "sha256": "ff68669c24277078c439495f195a35ee9d3c89efc272c1d77c36b15ed2d0b799",
+            "zip": "assets/cameras/thumbs/live-from-jackson-s-famous-town-square-don-t-mis-2.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "cameras/thumbs/town-square-webcam-northeast-seejh-ai-5.jpg",
+            "size": 29254,
+            "sha256": "fdf761230e07c505d7e09add252aacefeaaa855feda7e34797b981e736f21258",
+            "zip": "assets/cameras/thumbs/town-square-webcam-northeast-seejh-ai-5.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "covers/gemini_generated_image_tdvo38tdvo38tdvo.jpg",
+            "size": 2606566,
+            "sha256": "8708be2b180bbfa7b8988b7791f30b47ee629deade9ae545678033a30d427d8c",
+            "zip": "assets/covers/gemini_generated_image_tdvo38tdvo38tdvo.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "readme/alert_example.jpg",
+            "size": 123238,
+            "sha256": "3c5d568d574f523b2a4744ca6e16dc2c7629be65bf61e9764048a406f1070538",
+            "zip": "assets/readme/alert_example.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "readme/alerts_strip.jpg",
+            "size": 202104,
+            "sha256": "5921b044f55cf106d0151ac721f042338e9dbddba32a4518eb3b891ab0c1bfb7",
+            "zip": "assets/readme/alerts_strip.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "readme/architecture.svg",
+            "size": 5444,
+            "sha256": "f50574071fe088300d3d5e62cf68b887db56e71c52a51ba0231c9c03d2b66646",
+            "zip": "assets/readme/architecture.svg",
+            "in": "repo"
+        },
+        {
+            "path": "readme/cameras_grid.jpg",
+            "size": 265818,
+            "sha256": "88b8dd362ab49973b35a36a24166f200ca2b825e6a2d45e2f84d50ca70d6b3a1",
+            "zip": "assets/readme/cameras_grid.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "readme/detector_benchmark.svg",
+            "size": 2077,
+            "sha256": "7354d8bcdd0e37e5acc61783d9992fcfec905c4897d1c9ba2a7a21fc057151b6",
+            "zip": "assets/readme/detector_benchmark.svg",
+            "in": "repo"
+        },
+        {
+            "path": "readme/live_detection.jpg",
+            "size": 216747,
+            "sha256": "da3113377e75bbc33ef8d8f719366a7c54d83e7dae9b3aac0071998357c3a7a2",
+            "zip": "assets/readme/live_detection.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "readme/privacy_blur.jpg",
+            "size": 126310,
+            "sha256": "1570093c4ce35bb53cc92846dc63d678c015281d3d3800fe49513965670e5c1d",
+            "zip": "assets/readme/privacy_blur.jpg",
+            "in": "repo"
+        }
+    ],
+    "saved": "2026-12-04T19:11:03+00:00"
+}

@@ -1,0 +1,54 @@
+{
+    "id": "ws-ask-the-cameras-studio",
+    "version": "1",
+    "name": "Ask the Cameras studio",
+    "category": "Visualizers",
+    "icon": "camera",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "One screen to run the demo: a prompt box (watch for / ask about the past), the open-camera list with a few selected, their live previews, the stack of things to detect, alerts with frames, and the two",
+    "help": "Wire the Camera watcher's Live telemetry into Live. Pick cameras, type what to watch for, Start watching; prompts and camera changes reach the running session at once. Reads the camera list from the project's assets (cameras/cameras.json, made by 1 · Find open cameras).",
+    "inputs": [
+        {
+            "id": "live",
+            "label": "Live",
+            "type": "stream",
+            "help": "Camera watcher's Live telemetry: frame, state, event, answer, desc"
+        }
+    ],
+    "outputs": [],
+    "params": [
+        {
+            "key": "watcher_node",
+            "label": "Watcher node",
+            "type": "text",
+            "default": "watch",
+            "help": "The node id of the Camera watcher in this flow"
+        },
+        {
+            "key": "catalog",
+            "label": "Camera list (asset)",
+            "type": "text",
+            "default": "cameras/cameras.json"
+        },
+        {
+            "key": "max_cameras",
+            "label": "Most cameras at once",
+            "type": "number",
+            "default": 4,
+            "min": 1,
+            "max": 8
+        }
+    ],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "permissions": [
+        "run"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

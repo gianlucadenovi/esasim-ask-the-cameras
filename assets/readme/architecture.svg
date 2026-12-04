@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5c6b7c"/></marker>
+  </defs>
+  <rect width="980" height="470" rx="16" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#16202b">Ask the Cameras · two-layer architecture</text>
+  <text x="30" y="62" font-size="13" fill="#5c6b7c">One live session on a GPU worker; the studio in the browser talks to it while it runs</text>
+
+  <!-- worker frame -->
+  <rect x="20" y="82" width="940" height="262" rx="14" fill="#f5f7fa" stroke="#d9e0e8"/>
+  <text x="36" y="104" font-size="12" font-weight="700" fill="#5c6b7c" letter-spacing="1">CAMERA WATCHER · GPU WORKER</text>
+
+  <!-- cameras -->
+  <rect x="36" y="122" width="150" height="150" rx="12" fill="#fff" stroke="#d9e0e8"/>
+  <text x="111" y="146" font-size="14" font-weight="700" fill="#16202b" text-anchor="middle">Open cameras</text>
+  <text x="111" y="170" font-size="12" fill="#5c6b7c" text-anchor="middle">YouTube live (yt-dlp)</text>
+  <text x="111" y="188" font-size="12" fill="#5c6b7c" text-anchor="middle">HLS · RTSP · MJPEG</text>
+  <text x="111" y="206" font-size="12" fill="#5c6b7c" text-anchor="middle">still-image cams</text>
+  <text x="111" y="236" font-size="11" fill="#5c6b7c" text-anchor="middle">reader thread each,</text>
+  <text x="111" y="252" font-size="11" fill="#5c6b7c" text-anchor="middle">newest frame kept</text>
+
+  <!-- cheap layer -->
+  <rect x="226" y="122" width="250" height="150" rx="12" fill="#e9fbf3" stroke="#3ddc97" stroke-width="1.5"/>
+  <text x="246" y="146" font-size="12" font-weight="700" fill="#14935f" letter-spacing="1">⚡ CHEAP LAYER · ALWAYS ON</text>
+  <text x="246" y="172" font-size="15" font-weight="700" fill="#16202b">YOLO11s · TensorRT FP16</text>
+  <text x="246" y="194" font-size="12" fill="#3b4a5a">every sampled frame (1 fps / camera)</text>
+  <text x="246" y="212" font-size="12" fill="#3b4a5a">counts, boxes, change score</text>
+  <text x="246" y="230" font-size="12" fill="#3b4a5a">≈ 4.5 ms per frame on a V100</text>
+  <text x="246" y="256" font-size="12" font-weight="600" fill="#14935f">answers: counts, plain objects</text>
+
+  <!-- gate -->
+  <rect x="516" y="160" width="120" height="74" rx="37" fill="#fff6e6" stroke="#ffb547" stroke-width="1.5"/>
+  <text x="576" y="192" font-size="13" font-weight="700" fill="#a86a00" text-anchor="middle">change gate</text>
+  <text x="576" y="210" font-size="11" fill="#a86a00" text-anchor="middle">only changed frames</text>
+
+  <!-- smart layer -->
+  <rect x="676" y="122" width="268" height="150" rx="12" fill="#f3edff" stroke="#b48cff" stroke-width="1.5"/>
+  <text x="696" y="146" font-size="12" font-weight="700" fill="#7a4fd6" letter-spacing="1">🧠 SMART LAYER · ON DEMAND</text>
+  <text x="696" y="172" font-size="15" font-weight="700" fill="#16202b">Qwen3-VL 4B (FP16)</text>
+  <text x="696" y="194" font-size="12" fill="#3b4a5a">one call per changed frame:</text>
+  <text x="696" y="212" font-size="12" fill="#3b4a5a">a one-line description +</text>
+  <text x="696" y="230" font-size="12" fill="#3b4a5a">yes / no for every VLM prompt</text>
+  <text x="696" y="256" font-size="12" font-weight="600" fill="#7a4fd6">answers: places, actions, relations</text>
+
+  <!-- arrows -->
+  <line x1="186" y1="197" x2="222" y2="197" stroke="#5c6b7c" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="476" y1="197" x2="512" y2="197" stroke="#5c6b7c" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="636" y1="197" x2="672" y2="197" stroke="#5c6b7c" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- alerts / history -->
+  <rect x="226" y="292" width="718" height="38" rx="10" fill="#fff" stroke="#d9e0e8"/>
+  <text x="246" y="316" font-size="13" fill="#16202b"><tspan font-weight="700">Alerts</tspan> with frame and layer  ·  <tspan font-weight="700">History</tspan>: counts every second + described moments → questions about the past</text>
+  <line x1="351" y1="272" x2="351" y2="290" stroke="#3ddc97" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="810" y1="272" x2="810" y2="290" stroke="#b48cff" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- studio -->
+  <rect x="226" y="386" width="718" height="66" rx="12" fill="#e8f6ff" stroke="#3fb6ff" stroke-width="1.5"/>
+  <text x="246" y="412" font-size="15" font-weight="700" fill="#16202b">Ask the Cameras studio (browser)</text>
+  <text x="246" y="434" font-size="12" fill="#3b4a5a">prompt box · camera list · live previews · things to detect · alerts &amp; answers · cost metrics</text>
+  <line x1="560" y1="346" x2="560" y2="382" stroke="#5c6b7c" stroke-width="2" marker-end="url(#a)"/>
+  <text x="550" y="370" font-size="11" fill="#5c6b7c" text-anchor="end">live telemetry: frame · state · event · desc · answer</text>
+  <line x1="600" y1="382" x2="600" y2="348" stroke="#5c6b7c" stroke-width="2" marker-end="url(#a)"/>
+  <text x="610" y="370" font-size="11" fill="#5c6b7c">control: add · remove · cameras · ask · stop</text>
+  <text x="36" y="412" font-size="12" font-weight="700" fill="#5c6b7c">Router</text>
+  <text x="36" y="430" font-size="11" fill="#5c6b7c">"more than 5 people" → detector</text>
+  <text x="36" y="446" font-size="11" fill="#5c6b7c">"in the bike lane" → VLM</text>
+</svg>
