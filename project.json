@@ -1,0 +1,15 @@
+{
+    "esasim": {
+        "kind": "project",
+        "project_id": 44,
+        "workspace": "Gianluca De Novi's workspace"
+    },
+    "name": "Ask the Cameras",
+    "description": "Public webcams watched by a two-layer system: a cheap always-on detector (YOLO, TensorRT on NVIDIA) counts people and vehicles, and a small vision-language model (Qwen3-VL) describes only the frames that changed, so you can ask questions in plain language and set standing alerts, with cost and latency shown live.",
+    "type": "research",
+    "cover": "c2",
+    "cover_file": "assets/cover.svg",
+    "readme": "README.md",
+    "blueprints": [],
+    "blocks": []
+}
