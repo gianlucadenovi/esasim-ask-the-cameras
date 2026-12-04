@@ -5,19 +5,29 @@
     },
     "name": "Maintenance · README pictures",
     "description": "Rebuilds the README's example pictures from the project's own runs (run it on Server2 PC).",
-    "published_version": 1,
-    "updated": "2026-12-04 19:09:36",
+    "published_version": 2,
+    "updated": "2026-12-04 19:21:41",
     "graph": {
         "nodes": [
             {
                 "id": "cams",
                 "type": "project-assets",
                 "x": -360,
-                "y": 80,
+                "y": 0,
                 "params": {
                     "files": "cameras/cameras.json, cameras/thumbs/*.jpg"
                 },
                 "title": "Camera list and thumbnails"
+            },
+            {
+                "id": "src",
+                "type": "project-assets",
+                "x": -360,
+                "y": 200,
+                "params": {
+                    "files": "readme/src/harness.html, readme/src/studio.js"
+                },
+                "title": "Studio code for the screenshot"
             },
             {
                 "id": "pics",
@@ -55,6 +65,17 @@
                 }
             },
             {
+                "id": "src.files>pics.studio",
+                "from": {
+                    "node": "src",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "pics",
+                    "port": "studio"
+                }
+            },
+            {
                 "id": "pics.pictures>show.images",
                 "from": {
                     "node": "pics",
@@ -68,7 +89,14 @@
         ],
         "notes": [],
         "dash": {
-            "items": []
+            "items": {
+                "show": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 12,
+                    "h": 6
+                }
+            }
         }
     }
 }

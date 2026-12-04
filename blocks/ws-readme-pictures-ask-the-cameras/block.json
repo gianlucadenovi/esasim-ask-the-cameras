@@ -6,7 +6,7 @@
     "icon": "image",
     "side": "backend",
     "customizable": true,
-    "summary": "Composes the README's example pictures from the project's own results on this worker: camera contact sheet, alert frames, a live detection frame and the head-blur example.",
+    "summary": "Composes the README's example pictures from the project's own results on this worker: camera contact sheet, alert frames, a live detection frame, the head-blur example and a screenshot of the studio r",
     "help": "Run it on the worker that ran the runs it names (it reads their folders). Keep its output in the assets folder readme.",
     "inputs": [
         {
@@ -19,6 +19,18 @@
                 "json",
                 "jpg"
             ]
+        },
+        {
+            "id": "studio",
+            "label": "Studio code",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "html",
+                "js"
+            ],
+            "help": "readme/src/harness.html and readme/src/studio.js from the assets"
         }
     ],
     "outputs": [
@@ -27,7 +39,8 @@
             "label": "Pictures",
             "type": "files",
             "formats": [
-                "jpg"
+                "jpg",
+                "png"
             ]
         }
     ],
@@ -51,6 +64,25 @@
             "default": 1441
         },
         {
+            "key": "stack",
+            "label": "The session's prompts (one per line)",
+            "type": "textarea",
+            "default": "more than 2 people\ntrucks\nsomeone standing in the bike lane"
+        },
+        {
+            "key": "typed",
+            "label": "Text shown in the prompt box",
+            "type": "text",
+            "default": "a delivery truck stopping"
+        },
+        {
+            "key": "metrics_json",
+            "label": "Session numbers not saved to disk (JSON)",
+            "type": "text",
+            "default": "{\"det_ms\": 59.3, \"cost_per_stream_hour\": 0.0508}",
+            "help": "As the studio showed them at the end of the session"
+        },
+        {
             "key": "jobs_dir",
             "label": "Run folders",
             "type": "text",
@@ -63,9 +95,10 @@
     ],
     "packages": [
         "numpy",
-        "opencv-python-headless"
+        "opencv-python-headless",
+        "playwright"
     ],
     "esasim": {
-        "version": 1
+        "version": 5
     }
 }

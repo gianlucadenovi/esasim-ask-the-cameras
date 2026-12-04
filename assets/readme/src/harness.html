@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Ask the Cameras studio</title>
+<style>html,body{margin:0;height:100%;background:#0d1117}#v{height:100%}</style></head>
+<body><div id="v"></div>
+<script src="data.js"></script>
+<script src="studio.js"></script>
+<script>
+/* Runs the real studio view (studio.js, the block's code) with the data of one session (data.js), the way EsaSim gives
+   it to a view: assets of the project, the run's live telemetry, the view's saved state. Used by README pictures. */
+(function () {
+  var D = window.SHOT;
+  function run() {}
+  run.active = true; run.id = D.run_id; run.status = 'running';
+  var ctx = {
+    el: document.getElementById('v'),
+    params: { watcher_node: 'watch', catalog: 'cameras/cameras.json', max_cameras: 4 },
+    state: { sel: D.selected, stack: D.stack.map(function (t) { return { text: t }; }), mode: 'watch' },
+    saveState: function () {},
+    run: run,
+    send: function () { return Promise.resolve(); },
+    theme: 'dark',
+    assets: {
+      find: function (p) { return (p === 'cameras/cameras.json' || D.urls[p]) ? { name: p } : null; },
+      json: function (a) { return D.catalog; },
+      url: function (a) { return D.urls[a.name]; }
+    },
+    input: function () { return { stream: D.stream }; },
+    on: function () {}
+  };
+  render(ctx);
+  var q = ctx.el.querySelector('#q'); if (q) q.value = D.typed || '';
+  setTimeout(function () { document.title = 'READY'; }, 1500);
+})();
+</script></body></html>

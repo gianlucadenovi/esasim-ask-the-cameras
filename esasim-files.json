@@ -145,7 +145,28 @@
             "sha256": "1570093c4ce35bb53cc92846dc63d678c015281d3d3800fe49513965670e5c1d",
             "zip": "assets/readme/privacy_blur.jpg",
             "in": "repo"
+        },
+        {
+            "path": "readme/src/harness.html",
+            "size": 1484,
+            "sha256": "b7eeb25b745d9d292df0c8b4e64f32f22b2e4977d16702d4372e637434b30acd",
+            "zip": "assets/readme/src/harness.html",
+            "in": "repo"
+        },
+        {
+            "path": "readme/src/studio.js",
+            "size": 24635,
+            "sha256": "5dd1481174ec9d004f90627ec779c74473b1ad868d8566bc081884a0270fe4a6",
+            "zip": "assets/readme/src/studio.js",
+            "in": "repo"
+        },
+        {
+            "path": "readme/studio.png",
+            "size": 855661,
+            "sha256": "b031f897c66766951f69c9d8055c47d773c9453110ddc550f217ff1c95494774",
+            "zip": "assets/readme/studio.png",
+            "in": "repo"
         }
     ],
-    "saved": "2026-12-04T19:11:03+00:00"
+    "saved": "2026-12-04T19:29:10+00:00"
 }

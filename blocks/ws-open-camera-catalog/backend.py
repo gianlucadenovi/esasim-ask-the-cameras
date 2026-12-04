@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Open camera catalog (ws-open-camera-catalog) · version 2 · worker block, Python: def run(ctx)
+# Open camera catalog (ws-open-camera-catalog) · version 3 · worker block, Python: def run(ctx)
 # Lists open public cameras (YouTube live channels, HLS/RTSP streams, still-image cams), opens each once, counts people and vehicles, and saves cameras.json with head-blurred thumbnails for the studio.
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-04
@@ -99,12 +99,12 @@ def grab(url, cv2, np):
         meta = {"title": m.get("title"), "live": bool(m.get("is_live")), "channel": m.get("channel")}
         if not m.get("is_live"):
             raise RuntimeError("not live now")
-        cap = cv2.VideoCapture(src)
+        cap = cv2.VideoCapture(src, cv2.CAP_FFMPEG)
         ok, frame = cap.read()
         cap.release()
         kind = "youtube"
     elif re.search(r"\.(m3u8|mpd)(\?|$)|^rtsp://|^rtmp://|mjpg|mjpeg", url, re.I):
-        cap = cv2.VideoCapture(url)
+        cap = cv2.VideoCapture(url, cv2.CAP_FFMPEG)
         ok, frame = cap.read()
         cap.release()
         kind = "stream"
@@ -139,6 +139,14 @@ def slug(s):
 
 
 def run(ctx):
+    try:                                   # FFmpeg inside OpenCV may not find the system's certificates on Linux
+        certifi = importlib.import_module("certifi")
+        os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+        os.environ.setdefault("SSL_CERT_DIR", os.path.dirname(certifi.where()))
+    except Exception:
+        pass
+    os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")
+    os.environ.setdefault("OPENCV_FFMPEG_LOGLEVEL", "-8")
     p = ctx.params
     cv2 = importlib.import_module("cv2")
     np = importlib.import_module("numpy")

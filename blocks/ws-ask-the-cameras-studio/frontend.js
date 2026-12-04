@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Ask the Cameras studio (ws-ask-the-cameras-studio) · version 1 · view, JavaScript: function render(ctx)
+// Ask the Cameras studio (ws-ask-the-cameras-studio) · version 5 · view, JavaScript: function render(ctx)
 // One screen to run the demo: a prompt box (watch for / ask about the past), the open-camera list with a few selected, their live previews, the stack of things to detect, alerts with frames, and the two
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-04
@@ -18,6 +18,12 @@
  * Before a run: pick cameras, add prompts, Start watching (ctx.run starts the Camera watcher with them).
  * During the run: every prompt, removal and camera change is sent to the running watcher (ctx.send 'control'). */
 function render(ctx) {
+  try { studio(ctx); } catch (e) {
+    ctx.el.innerHTML = '<pre style="color:#ff6b6b;background:#0d1117;padding:14px;white-space:pre-wrap;font:12px monospace">Ask the Cameras studio failed to start:\n' +
+      String(e && e.stack || e).replace(/</g, '&lt;') + '</pre>';
+  }
+}
+function studio(ctx) {
   var NODE = ctx.params.watcher_node || 'watch';
   var CATALOG = ctx.params.catalog || 'cameras/cameras.json';
   var MAXCAM = +ctx.params.max_cameras || 4;
@@ -46,7 +52,7 @@ function render(ctx) {
   ctx.el.innerHTML = '' +
     '<style>' +
     '.ac{--bg:#0d1117;--pn:#151b23;--pn2:#1c2430;--ln:#2a3441;--tx:#e6edf3;--mu:#8b98a8;--ac:#3fb6ff;--ok:#3ddc97;--vl:#b48cff;--wa:#ffb547;--bad:#ff6b6b;' +
-    'font:13px/1.4 Inter,system-ui,Segoe UI,sans-serif;color:var(--tx);background:var(--bg);height:100%;display:flex;flex-direction:column;gap:10px;padding:12px;box-sizing:border-box;overflow:hidden}' +
+    'font:13px/1.4 Inter,system-ui,Segoe UI,sans-serif;color:var(--tx);background:var(--bg);min-height:820px;height:100%;display:flex;border-radius:12px;flex-direction:column;gap:10px;padding:12px;box-sizing:border-box;overflow:hidden}' +
     '.ac.light{--bg:#f5f7fa;--pn:#fff;--pn2:#eef2f6;--ln:#d9e0e8;--tx:#16202b;--mu:#5c6b7c}' +
     '.ac *{box-sizing:border-box}.ac h3{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:600;display:flex;justify-content:space-between;align-items:center}' +
     '.hd{display:flex;align-items:center;gap:12px}.hd .t{font-size:18px;font-weight:700}.hd .s{color:var(--mu);font-size:12px}.hd .sp{flex:1}' +
@@ -56,12 +62,12 @@ function render(ctx) {
     '.prow{display:flex;gap:8px;align-items:center}.seg{display:flex;background:var(--pn2);border-radius:8px;padding:2px}.seg b{padding:6px 10px;border-radius:6px;cursor:pointer;color:var(--mu);font-weight:600;white-space:nowrap}.seg b.on{background:var(--pn);color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.3)}' +
     '.pr input{flex:1;background:var(--bg);border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:9px 12px;font-size:14px;outline:none}.pr input:focus{border-color:var(--ac)}' +
     '.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{padding:3px 9px;border-radius:99px;border:1px dashed var(--ln);color:var(--mu);cursor:pointer;font-size:12px}.chip:hover{color:var(--tx);border-color:var(--ac)}' +
-    '.mn{flex:1;min-height:0;display:grid;grid-template-columns:250px 1fr 300px;gap:10px}.col{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px;overflow:auto;min-height:0}' +
+    '.mn{flex:1;min-height:560px;display:grid;grid-template-columns:270px 1fr 310px;gap:10px}.col{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px;overflow:auto;min-height:0}' +
     '.cam{display:flex;gap:8px;padding:6px;border-radius:8px;cursor:pointer;border:1px solid transparent;margin-bottom:6px;align-items:center}.cam:hover{background:var(--pn2)}.cam.on{border-color:var(--ac);background:rgba(63,182,255,.08)}' +
-    '.cam img{width:72px;height:42px;object-fit:cover;border-radius:5px;background:var(--pn2);flex:none}.cam .n{font-weight:600;font-size:12px;line-height:1.25;max-height:2.5em;overflow:hidden}.cam .m{color:var(--mu);font-size:11px}.cam .ck{width:16px;height:16px;border-radius:4px;border:2px solid var(--ln);flex:none}.cam.on .ck{background:var(--ac);border-color:var(--ac)}' +
-    '.lv{display:grid;gap:8px;height:calc(100% - 22px)}.tile{position:relative;background:#000;border-radius:10px;overflow:hidden;min-height:0;display:flex;align-items:center;justify-content:center}' +
+    '.cam img{width:72px;height:42px;object-fit:cover;border-radius:5px;background:var(--pn2);flex:none}.cam .n{font-weight:600;font-size:12px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cam>div{min-width:0}.cam .m{color:var(--mu);font-size:11px}.cam .ck{width:16px;height:16px;border-radius:4px;border:2px solid var(--ln);flex:none}.cam.on .ck{background:var(--ac);border-color:var(--ac)}' +
+    '.lv{display:grid;gap:8px;height:calc(100% - 22px);min-height:500px}.tile{position:relative;background:#000;border-radius:10px;overflow:hidden;min-height:0;display:flex;align-items:center;justify-content:center}' +
     '.tile img{width:100%;height:100%;object-fit:contain}.tile .cap{position:absolute;left:0;right:0;top:0;padding:6px 8px;background:linear-gradient(rgba(0,0,0,.7),transparent);color:#fff;font-size:12px;font-weight:600;display:flex;gap:6px;align-items:center}' +
-    '.tile .cap i{width:7px;height:7px;border-radius:50%;background:var(--bad);display:inline-block}.tile .cap .c{margin-left:auto;font-weight:500;opacity:.9}' +
+    '.tile .cap i{width:7px;height:7px;border-radius:50%;background:var(--bad);display:inline-block}.tile .cap .nm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.tile .cap .c{margin-left:auto;font-weight:500;opacity:.9;white-space:nowrap;padding-left:8px}' +
     '.tile .ds{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#dfe7ef;font-size:11.5px}.tile .ds b{color:var(--vl)}.tile .wait{color:#8b98a8;font-size:12px;padding:20px;text-align:center}' +
     '.it{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:8px;background:var(--pn2);margin-bottom:6px}.it .tx{flex:1}.it .tx div:first-child{font-weight:600}.it .sub{color:var(--mu);font-size:11px}.it .x{cursor:pointer;color:var(--mu);padding:0 2px}.it .x:hover{color:var(--bad)}' +
     '.lay{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap}.lay.detector{background:rgba(61,220,151,.15);color:var(--ok)}.lay.vlm{background:rgba(180,140,255,.15);color:var(--vl)}.lay.keywords{background:var(--pn);color:var(--mu)}' +
@@ -100,6 +106,7 @@ function render(ctx) {
       if (!st.sel) st.sel = catalog.filter(function (c) { return c.default; }).map(function (c) { return c.id; });
       drawCams();
       drawLive();
+      update();
     }).catch(function () {
       $('cams').innerHTML = '<div class="empty">No camera list yet: run <b>1 · Find open cameras</b>.</div>';
     });
@@ -176,7 +183,7 @@ function render(ctx) {
 
   /* ---------------------------------------------------------------- stack, feed, metrics */
   function drawStack() {
-    var box = $('stk'), live = state && running() ? state.watch : null;
+    var box = $('stk'), live = state && state.watch && (running() || !st.stack.length) ? state.watch : null;
     var list = live || st.stack.map(function (s, k) { return { id: 'local' + k, text: s.text, layer: layerOf(s.text), hits: 0 }; });
     if (live) st.stack.forEach(function (s) {
       if (!live.some(function (w) { return w.text.toLowerCase() === s.text.toLowerCase(); })) list = list.concat([{ id: 'pending', text: s.text, layer: layerOf(s.text), hits: 0, pending: true }]);
@@ -211,8 +218,8 @@ function render(ctx) {
       var d = document.createElement('div');
       if (it.kind === 'ev') {
         var e = it.e; d.className = 'ev';
-        d.innerHTML = (e.thumb ? '<img src="data:image/jpeg;base64,' + e.thumb + '">' : '') + '<div><div><b>' + esc(e.text) + '</b></div><div class="w">' + esc(e.time) + ' · ' +
-          esc(e.cam_name) + ' · <span class="lay ' + e.layer + '">' + (e.layer === 'detector' ? '⚡' : '🧠') + '</span> ' + (e.latency_s != null ? e.latency_s + ' s' : '') + '</div><div class="w">' + esc(e.why || '') + '</div></div>';
+        d.innerHTML = (e.thumb ? '<img src="data:image/jpeg;base64,' + e.thumb + '">' : '') + '<div><div><span class="lay ' + e.layer + '">' + (e.layer === 'detector' ? '⚡' : '🧠') + '</span> <b>' + esc(e.text) + '</b></div><div class="w">' + esc(e.time) + ' · ' +
+          esc(e.cam_name) + (e.latency_s != null ? ' · ' + e.latency_s + ' s' : '') + '</div><div class="w">' + esc(e.why || '') + '</div></div>';
       } else {
         var a = it.a; d.className = 'an';
         d.innerHTML = '<div class="q">❓ ' + esc(a.q) + ' <span class="lay ' + a.layer + '">' + (a.layer === 'detector' ? '⚡ counts' : a.layer === 'vlm' ? '🧠 VLM' : 'keywords') + '</span></div><div>' + esc(a.text) + '</div>' +
@@ -221,13 +228,13 @@ function render(ctx) {
       box.appendChild(d);
     });
   }
-  function fmt(v, d) { return v == null ? '–' : (+v).toFixed(d == null ? 0 : d); }
+  function fmt(v, d, pre, suf) { return v == null ? '–' : (pre || '') + (+v).toFixed(d == null ? 0 : d) + (suf || ''); }
   function drawMetrics() {
     var m = (state && state.metrics) || {};
     var k = [
-      [fmt(m.streams), 'streams live'], [fmt(m.det_ms, 1) + ' ms', 'detector / frame'], [fmt(m.frames), 'frames analysed'],
-      [fmt(m.vlm_calls), 'VLM calls'], [fmt(m.vlm_share_pct, 1) + '%', 'frames sent to VLM'], [fmt(m.vlm_s, 2) + ' s', 'VLM per call'],
-      [m.latency_s == null ? '–' : fmt(m.latency_s, 1) + ' s', 'alert latency'], ['$' + fmt(m.cost_per_stream_hour, 4), 'per stream-hour'],
+      [fmt(m.streams), 'streams live'], [fmt(m.det_ms, 1, '', ' ms'), 'detector / frame'], [fmt(m.frames), 'frames analysed'],
+      [fmt(m.vlm_calls), 'VLM calls'], [fmt(m.vlm_share_pct, 1, '', '%'), 'frames sent to VLM'], [m.vlm_calls ? fmt(m.vlm_s, 2, '', ' s') : '–', 'VLM per call'],
+      [fmt(m.latency_s, 1, '', ' s'), 'alert latency'], [fmt(m.cost_per_stream_hour, 4, '$'), 'per stream-hour'],
       [m.savings_x ? fmt(m.savings_x, 0) + '×' : '–', 'cheaper than VLM on every frame', true]];
     $('mt').innerHTML = k.map(function (x) { return '<div class="k' + (x[2] ? ' hl' : '') + '"><div class="v">' + x[0] + '</div><div class="l">' + x[1] + '</div></div>'; }).join('');
     $('vst').textContent = m.vlm_status ? (m.device || '') + ' · VLM ' + m.vlm_status + (m.vlm_queue ? ' · ' + m.vlm_queue + ' queued' : '') : '';

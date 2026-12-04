@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Camera watcher (two-layer) (ws-camera-watcher-two-layer) · version 1 · worker block, Python: def run(ctx)
+# Camera watcher (two-layer) (ws-camera-watcher-two-layer) · version 2 · worker block, Python: def run(ctx)
 # Live session over a few open cameras: YOLO (TensorRT) on every frame, a vision-language model only on frames that changed, a stack of things to detect added in plain language while it runs, alerts, qu
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-04
@@ -130,7 +130,16 @@ class Reader(threading.Thread):
                     time.sleep(2.0)
                     continue
                 src = resolve(self.cam["url"])
-                cap = cv2.VideoCapture(src)
+                cap = cv2.VideoCapture(src, cv2.CAP_FFMPEG)
+                if not cap.isOpened():
+                    cap.release()
+                    self.fails = getattr(self, "fails", 0) + 1
+                    self.status = "cannot open the stream (try %d)" % self.fails
+                    if self.fails in (1, 5) or self.fails % 20 == 0:
+                        print("Camera %s: the stream does not open (try %d)" % (self.cam.get("name"), self.fails), flush=True)
+                    time.sleep(min(60, 3 * self.fails))
+                    continue
+                self.fails = 0
                 bad = 0
                 while not self.stop_flag:
                     ok, fr = cap.read()
@@ -280,7 +289,22 @@ def parse_json(text):
 
 
 # ------------------------------------------------------------------------------------------------ run
+def stream_env():
+    """FFmpeg inside OpenCV brings its own OpenSSL, which on some Linux workers does not find the system's certificates
+    ("certificate verify failed" on every HTTPS/HLS stream): give it Python's CA bundle. And keep OpenCV quiet."""
+    try:
+        certifi = importlib.import_module("certifi")
+        os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+        os.environ.setdefault("SSL_CERT_DIR", os.path.dirname(certifi.where()))
+    except Exception:
+        pass
+    os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")
+    os.environ.setdefault("OPENCV_FFMPEG_LOGLEVEL", "-8")
+    os.environ.setdefault("OPENCV_VIDEOIO_PRIORITY_LIST", "FFMPEG")
+
+
 def run(ctx):
+    stream_env()
     p = ctx.params
     st = load_setup()
     if st.get("torch_path") and st["torch_path"] not in sys.path:

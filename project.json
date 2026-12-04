@@ -26,14 +26,14 @@
         {
             "name": "2 · Ask the cameras (live)",
             "file": "blueprints/2-ask-the-cameras-live.json",
-            "published_version": 1,
+            "published_version": 3,
             "nodes": 3
         },
         {
             "name": "Maintenance · README pictures",
             "file": "blueprints/maintenance-readme-pictures.json",
-            "published_version": 1,
-            "nodes": 3
+            "published_version": 2,
+            "nodes": 4
         }
     ],
     "blocks": [
@@ -44,22 +44,22 @@
         },
         {
             "id": "ws-open-camera-catalog",
-            "version": 2,
+            "version": 3,
             "name": "Open camera catalog"
         },
         {
             "id": "ws-ask-the-cameras-studio",
-            "version": 1,
+            "version": 5,
             "name": "Ask the Cameras studio"
         },
         {
             "id": "ws-camera-watcher-two-layer",
-            "version": 1,
+            "version": 2,
             "name": "Camera watcher (two-layer)"
         },
         {
             "id": "ws-readme-pictures-ask-the-cameras",
-            "version": 1,
+            "version": 5,
             "name": "README pictures (Ask the Cameras)"
         }
     ]

@@ -6,7 +6,7 @@
     "name": "0 · Set up the NVIDIA worker",
     "description": "Run once per GPU worker: CUDA PyTorch, YOLO→TensorRT, Qwen3-VL, stream test, benchmarks and the two-layer cost model.",
     "published_version": 2,
-    "updated": "2026-12-04 18:45:27",
+    "updated": "2026-12-04 19:12:21",
     "graph": {
         "nodes": [
             {
