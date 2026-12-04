@@ -5,19 +5,29 @@
     },
     "name": "2 · Ask the cameras (live)",
     "description": "Pick open cameras, type what to watch for, see live previews, alerts, answers and the two-layer cost metrics.",
-    "published_version": 5,
-    "updated": "2026-12-04 19:45:28",
+    "published_version": 8,
+    "updated": "2026-12-04 19:56:34",
     "graph": {
         "nodes": [
             {
                 "id": "studio",
                 "type": "ws-ask-the-cameras-studio",
                 "x": 420,
-                "y": 120,
+                "y": 0,
                 "params": {
                     "watcher_node": "watch"
                 },
                 "title": "START HERE · Ask the Cameras"
+            },
+            {
+                "id": "log",
+                "type": "ws-ask-the-cameras-detections-log",
+                "x": 420,
+                "y": 260,
+                "params": {
+                    "height": 560
+                },
+                "title": "Detections log"
             },
             {
                 "id": "list",
@@ -66,6 +76,17 @@
                     "node": "studio",
                     "port": "live"
                 }
+            },
+            {
+                "id": "watch.telemetry>log.live",
+                "from": {
+                    "node": "watch",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "log",
+                    "port": "live"
+                }
             }
         ],
         "notes": [],
@@ -76,6 +97,12 @@
                     "y": 0,
                     "w": 12,
                     "h": 21
+                },
+                "log": {
+                    "x": 0,
+                    "y": 21,
+                    "w": 12,
+                    "h": 7
                 }
             }
         }

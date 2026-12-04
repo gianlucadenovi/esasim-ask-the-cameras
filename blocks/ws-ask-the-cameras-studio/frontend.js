@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Ask the Cameras studio (ws-ask-the-cameras-studio) · version 12 · view, JavaScript: function render(ctx)
+// Ask the Cameras studio (ws-ask-the-cameras-studio) · version 13 · view, JavaScript: function render(ctx)
 // One screen to run the demo: a prompt box (watch for / ask about the past), the open-camera list with a few selected, their live previews, the stack of things to detect, alerts with frames, and the two
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-04
@@ -95,7 +95,7 @@ function studio(ctx) {
     '  <span class="pill" id="pill">Not running</span><button class="btn" id="go">Start watching</button></div>' +
     ' <div class="mn"><div class="col"><h3><span>Cameras</span><span id="ncam"></span></h3><input id="cf" class="cf" placeholder="Filter: name or place"><div id="cams"></div></div>' +
     '  <div class="col"><h3><span>Live · heads blurred</span><span><span id="vst"></span> · preview <select id="pf" class="pf"><option value="1">1 fps</option><option value="2">2 fps</option><option value="5">5 fps</option><option value="10">10 fps</option></select></span></h3><div class="lv" id="lv"></div></div>' +
-    '  <div class="col"><h3><span>Things to detect</span><span id="nst"></span></h3><div id="stk"></div><h3 style="margin-top:14px"><span>Alerts &amp; answers</span><span id="nev"></span></h3><div id="feed"></div></div></div>' +
+    '  <div class="col"><h3><span>Things to detect</span><span id="nst"></span></h3><div id="stk"></div></div></div>' +
     ' <div class="mt" id="mt"></div>' +
     ' <div class="pr"><div class="msg" id="msg"></div><div class="chips" id="chips"></div>' +
     '  <div class="prow"><div class="seg" id="seg"><b data-m="watch">Watch for</b><b data-m="ask">Ask about the past</b></div>' +
@@ -227,6 +227,7 @@ function studio(ctx) {
   function camName(id) { var c = catalog.filter(function (x) { return x.id === id; })[0]; return c ? c.name : (id || ''); }
   function drawFeed() {
     var box = $('feed'), items = [];
+    if (!box) return;                                   // alerts live in the Detections log view
     events.forEach(function (e) { items.push({ t: e.t, kind: 'ev', e: e }); });
     answers.forEach(function (a) { items.push({ t: a.t, kind: 'an', a: a }); });
     items.sort(function (a, b) { return b.t - a.t; });
@@ -344,7 +345,7 @@ function studio(ctx) {
       drawStack();
     } else {
       if (!running()) { say('Start watching first: questions are answered from what the cameras saw in this session.'); return; }
-      ctx.send('control', { op: 'ask', text: t }).then(function () { say('Asked: the answer appears under Alerts & answers.'); }, function (e) { say('Could not reach the watcher: ' + (e && e.message || e)); });
+      ctx.send('control', { op: 'ask', text: t }).then(function () { say('Asked: the answer appears in the Detections log below.'); }, function (e) { say('Could not reach the watcher: ' + (e && e.message || e)); });
       $('q').value = '';
     }
   }

@@ -1,0 +1,38 @@
+{
+    "id": "ws-ask-the-cameras-detections-log",
+    "version": "1",
+    "name": "Ask the Cameras · detections log",
+    "category": "Visualizers",
+    "icon": "list",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "Every alert of the running Camera watcher session (and every answer to a question), newest first, filterable by prompt and layer; a click opens the frame with its timestamps, detections and metadata.",
+    "help": "Wire the Camera watcher's Live telemetry into Live. Place it under the Ask the Cameras studio on the View page.",
+    "inputs": [
+        {
+            "id": "live",
+            "label": "Live",
+            "type": "stream",
+            "help": "Camera watcher's Live telemetry: event, event_image, answer, state"
+        }
+    ],
+    "outputs": [],
+    "params": [
+        {
+            "key": "height",
+            "label": "Height (px)",
+            "type": "number",
+            "default": 560,
+            "min": 300,
+            "max": 1600
+        }
+    ],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "esasim": {
+        "version": 1
+    }
+}

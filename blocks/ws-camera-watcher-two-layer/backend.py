@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Camera watcher (two-layer) (ws-camera-watcher-two-layer) · version 7 · worker block, Python: def run(ctx)
+# Camera watcher (two-layer) (ws-camera-watcher-two-layer) · version 8 · worker block, Python: def run(ctx)
 # Live session over a few open cameras: YOLO (TensorRT) on every sampled frame, a vision-language model only on frames that changed, a stack of things to detect added in plain language while it runs, al
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-04
@@ -706,4 +706,14 @@ def run(ctx):
     summary = {"minutes": round(el / 60, 1), "frames": M["frames"], "vlm_calls": M["vlm_calls"], "alerts": len(events),
                "moments": len(moments), "vlm_share_pct": round(100.0 * M["vlm_calls"] / max(1, M["frames"]), 2)}
     ctx.write_json("metrics", "session.json", summary)
+    busy_bg = vlm.get("status") == "loading" or (gpu and DETR["kind"] != "TensorRT")
+    if busy_bg:
+        # a model download or an engine build may still be running in a background thread: Python would wait for it
+        # at exit. The results are written; once EsaSim has them, the process ends by itself.
+        ctx.log("Session over; background work (model download or TensorRT build) is left to finish next time.")
+
+        def _end():
+            time.sleep(45)
+            os._exit(0)
+        threading.Thread(target=_end, daemon=True).start()
     return summary

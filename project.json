@@ -20,8 +20,8 @@
         {
             "name": "2 · Ask the cameras (live)",
             "file": "blueprints/2-ask-the-cameras-live.json",
-            "published_version": 5,
-            "nodes": 3
+            "published_version": 8,
+            "nodes": 4
         }
     ],
     "blocks": [
@@ -32,12 +32,17 @@
         },
         {
             "id": "ws-ask-the-cameras-studio",
-            "version": 12,
+            "version": 13,
             "name": "Ask the Cameras studio"
         },
         {
+            "id": "ws-ask-the-cameras-detections-log",
+            "version": 1,
+            "name": "Ask the Cameras · detections log"
+        },
+        {
             "id": "ws-camera-watcher-two-layer",
-            "version": 7,
+            "version": 8,
             "name": "Camera watcher (two-layer)"
         }
     ]
