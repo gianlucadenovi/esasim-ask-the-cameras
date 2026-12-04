@@ -159,12 +159,12 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 ### Blueprints in this repository
 
 - [1 · Find open cameras](blueprints/1-find-open-cameras.json) · 3 blocks · version 1
-- [2 · Ask the cameras (live)](blueprints/2-ask-the-cameras-live.json) · 3 blocks · version 4
+- [2 · Ask the cameras (live)](blueprints/2-ask-the-cameras-live.json) · 3 blocks · version 5
 
 ### Workspace blocks it uses
 
 - [Open camera catalog](blocks/ws-open-camera-catalog) · version 4
-- [Ask the Cameras studio](blocks/ws-ask-the-cameras-studio) · version 11
+- [Ask the Cameras studio](blocks/ws-ask-the-cameras-studio) · version 12
 - [Camera watcher (two-layer)](blocks/ws-camera-watcher-two-layer) · version 7
 
 ### Assets

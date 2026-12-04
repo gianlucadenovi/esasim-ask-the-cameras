@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Ask the Cameras studio (ws-ask-the-cameras-studio) · version 11 · view, JavaScript: function render(ctx)
+// Ask the Cameras studio (ws-ask-the-cameras-studio) · version 12 · view, JavaScript: function render(ctx)
 // One screen to run the demo: a prompt box (watch for / ask about the past), the open-camera list with a few selected, their live previews, the stack of things to detect, alerts with frames, and the two
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-04
@@ -52,7 +52,7 @@ function studio(ctx) {
   ctx.el.innerHTML = '' +
     '<style>' +
     '.ac{--bg:#0d1117;--pn:#151b23;--pn2:#1c2430;--ln:#2a3441;--tx:#e6edf3;--mu:#8b98a8;--ac:#3fb6ff;--ok:#3ddc97;--vl:#b48cff;--wa:#ffb547;--bad:#ff6b6b;' +
-    'font:13px/1.4 Inter,system-ui,Segoe UI,sans-serif;color:var(--tx);background:var(--bg);min-height:820px;height:100%;display:flex;border-radius:12px;flex-direction:column;gap:10px;padding:12px;box-sizing:border-box;overflow:hidden}' +
+    'font:13px/1.4 Inter,system-ui,Segoe UI,sans-serif;color:var(--tx);background:var(--bg);min-height:820px;height:100vh;display:flex;border-radius:12px;flex-direction:column;gap:10px;padding:12px;box-sizing:border-box;overflow:hidden}' +
     '.ac.light{--bg:#f5f7fa;--pn:#fff;--pn2:#eef2f6;--ln:#d9e0e8;--tx:#16202b;--mu:#5c6b7c}' +
     '.ac *{box-sizing:border-box}.ac h3{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:600;display:flex;justify-content:space-between;align-items:center}' +
     '.hd{display:flex;align-items:center;gap:12px}.hd .t{font-size:18px;font-weight:700}.hd .s{color:var(--mu);font-size:12px}.hd .sp{flex:1}' +
@@ -62,10 +62,10 @@ function studio(ctx) {
     '.prow{display:flex;gap:8px;align-items:center}.seg{display:flex;background:var(--pn2);border-radius:8px;padding:2px}.seg b{padding:6px 10px;border-radius:6px;cursor:pointer;color:var(--mu);font-weight:600;white-space:nowrap}.seg b.on{background:var(--pn);color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.3)}' +
     '.pr input{flex:1;background:var(--bg);border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:9px 12px;font-size:14px;outline:none}.pr input:focus{border-color:var(--ac)}' +
     '.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{padding:3px 9px;border-radius:99px;border:1px dashed var(--ln);color:var(--mu);cursor:pointer;font-size:12px}.chip:hover{color:var(--tx);border-color:var(--ac)}' +
-    '.mn{flex:1;min-height:560px;display:grid;grid-template-columns:270px 1fr 310px;gap:10px}.col{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px;overflow:auto;min-height:0}' +
+    '.mn{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:270px 1fr 310px;gap:10px}.col{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px;overflow:auto;min-height:0}' +
     '.cam{display:flex;gap:8px;padding:6px;border-radius:8px;cursor:pointer;border:1px solid transparent;margin-bottom:6px;align-items:center}.cam:hover{background:var(--pn2)}.cam.on{border-color:var(--ac);background:rgba(63,182,255,.08)}' +
     '.cam img{width:72px;height:42px;object-fit:cover;border-radius:5px;background:var(--pn2);flex:none}.cam .n{font-weight:600;font-size:12px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cam>div{min-width:0}.cam .m{color:var(--mu);font-size:11px}.cam .ck{width:16px;height:16px;border-radius:4px;border:2px solid var(--ln);flex:none}.cam.on .ck{background:var(--ac);border-color:var(--ac)}' +
-    '.lv{display:grid;gap:8px;height:calc(100% - 22px);min-height:500px}.tile{position:relative;background:#000;border-radius:10px;overflow:hidden;min-height:0;display:flex;align-items:center;justify-content:center}' +
+    '.lv{display:grid;gap:8px;height:calc(100% - 22px);min-height:0}.tile{position:relative;background:#000;border-radius:10px;overflow:hidden;min-height:0;display:flex;align-items:center;justify-content:center}' +
     '.tile img{width:100%;height:100%;object-fit:contain}.tile .cap{position:absolute;left:0;right:0;top:0;padding:6px 8px;background:linear-gradient(rgba(0,0,0,.7),transparent);color:#fff;font-size:12px;font-weight:600;display:flex;gap:6px;align-items:center}' +
     '.tile .cap i{width:7px;height:7px;border-radius:50%;background:var(--bad);display:inline-block}.tile .cap .nm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.tile .cap .c{margin-left:auto;font-weight:500;opacity:.9;white-space:nowrap;padding-left:8px}' +
     '.tile .ds{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#dfe7ef;font-size:11.5px}.tile .ds b{color:var(--vl)}.tile .wait{color:#8b98a8;font-size:12px;padding:20px;text-align:center}' +
@@ -93,13 +93,13 @@ function studio(ctx) {
     '<div class="ac" id="ac">' +
     ' <div class="hd"><div><div class="t">Ask the Cameras</div><div class="s">Edge detector on every frame · vision-language model only when the scene changes</div></div><div class="sp"></div>' +
     '  <span class="pill" id="pill">Not running</span><button class="btn" id="go">Start watching</button></div>' +
-    ' <div class="pr"><div class="prow"><div class="seg" id="seg"><b data-m="watch">Watch for</b><b data-m="ask">Ask about the past</b></div>' +
-    '  <input id="q" placeholder="e.g. someone standing in the bike lane"><button class="btn" id="add">Add</button></div>' +
-    '  <div class="chips" id="chips"></div><div class="msg" id="msg"></div></div>' +
     ' <div class="mn"><div class="col"><h3><span>Cameras</span><span id="ncam"></span></h3><input id="cf" class="cf" placeholder="Filter: name or place"><div id="cams"></div></div>' +
     '  <div class="col"><h3><span>Live · heads blurred</span><span><span id="vst"></span> · preview <select id="pf" class="pf"><option value="1">1 fps</option><option value="2">2 fps</option><option value="5">5 fps</option><option value="10">10 fps</option></select></span></h3><div class="lv" id="lv"></div></div>' +
     '  <div class="col"><h3><span>Things to detect</span><span id="nst"></span></h3><div id="stk"></div><h3 style="margin-top:14px"><span>Alerts &amp; answers</span><span id="nev"></span></h3><div id="feed"></div></div></div>' +
     ' <div class="mt" id="mt"></div>' +
+    ' <div class="pr"><div class="msg" id="msg"></div><div class="chips" id="chips"></div>' +
+    '  <div class="prow"><div class="seg" id="seg"><b data-m="watch">Watch for</b><b data-m="ask">Ask about the past</b></div>' +
+    '  <input id="q" placeholder="e.g. someone standing in the bike lane"><button class="btn" id="add">Add</button></div></div>' +
     ' <div class="md" id="md" style="display:none"><span class="mdx" id="mdx" title="Close (Esc)">✕</span><div class="mdb"><div class="mdi"><img id="mdimg" alt=""><button class="nav l" id="mdp" title="Newer (←)">‹</button><button class="nav r" id="mdn" title="Older (→)">›</button></div><div class="mdm" id="mdm"></div></div></div>' +
     '</div>';
   ctx.el.style.position = ctx.el.style.position || 'relative';

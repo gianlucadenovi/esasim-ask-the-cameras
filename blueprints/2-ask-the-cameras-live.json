@@ -5,7 +5,7 @@
     },
     "name": "2 · Ask the cameras (live)",
     "description": "Pick open cameras, type what to watch for, see live previews, alerts, answers and the two-layer cost metrics.",
-    "published_version": 4,
+    "published_version": 5,
     "updated": "2026-12-04 19:45:28",
     "graph": {
         "nodes": [

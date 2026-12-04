@@ -20,7 +20,7 @@
         {
             "name": "2 · Ask the cameras (live)",
             "file": "blueprints/2-ask-the-cameras-live.json",
-            "published_version": 4,
+            "published_version": 5,
             "nodes": 3
         }
     ],
@@ -32,7 +32,7 @@
         },
         {
             "id": "ws-ask-the-cameras-studio",
-            "version": 11,
+            "version": 12,
             "name": "Ask the Cameras studio"
         },
         {
